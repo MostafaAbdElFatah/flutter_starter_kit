@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:easy_localization/easy_localization.dart';
 
 import '../../core.dart';
 
@@ -89,10 +88,14 @@ class ErrorStatePage extends StatelessWidget {
             crossAxisAlignment: crossAxisAlignment,
             children: [
               Expanded(child: SizedBox()),
-              Text(config.title.tr(), textAlign: titleAlign, style: titleStyle),
+              Text(
+                config.title.localized(),
+                textAlign: titleAlign,
+                style: titleStyle,
+              ),
               10.spacingHeight,
               AutoSizeText(
-                config.message.tr(),
+                config.message.localized(),
                 textAlign: messageAlign,
                 style: messageStyle,
               ),
@@ -155,7 +158,7 @@ class _ActionButton extends StatelessWidget {
     final button = SizedBox(
       width: compactActionWidth,
       child: ReusableButton(
-        label: config.actionLabel!.tr(),
+        label: config.actionLabel!.localized(),
         buttonColor: config.actionColor!,
         childTextColor: config.actionTextColor!,
         fontSize: actionFontSize,
@@ -194,7 +197,7 @@ class _ActionButton extends StatelessWidget {
   double _measureActionLabelWidth(BuildContext context) {
     final painter = TextPainter(
       text: TextSpan(
-        text: config.actionLabel!.toUpperCase(),
+        text: config.actionLabel!.localized().toUpperCase(),
         style: config.actionTextColor!.regular(fontSize: actionFontSize),
       ),
       textDirection: Directionality.of(context),
@@ -241,8 +244,8 @@ class _SearchField extends StatelessWidget {
           enabled: false,
           onTap: onActionPressed,
           decoration: InputDecoration(
-            hintText: LocalizationKeys.search.tr(),
             hintStyle: hintStyle,
+            hintText: LocalizationKeys.search.localized(),
             suffixIcon: const Icon(Icons.search, color: Colors.black45),
             contentPadding: const EdgeInsets.symmetric(
               vertical: 15,

@@ -1,5 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
-
 import '../../../../core/core.dart';
 import '../../../../core/di/injection.dart' as di;
 import '../../../../core/infrastructure/domain/use_cases/usecase.dart';
@@ -14,7 +12,7 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(LocalizationKeys.homeTitle).tr(),
+        title: Text(LocalizationKeys.homeTitle.localized()),
         actions: [
           IconButton(
             onPressed: () => GoRouter.of(context).pushSettings(),
@@ -31,7 +29,7 @@ class HomePage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(LocalizationKeys.welcomeFlutterStarterKit).tr(),
+            Text(LocalizationKeys.welcomeFlutterStarterKit.localized()),
             SizedBox(height: 10),
             Text('Environment ${currentEnv.name.toUpperCase()}'),
           ],

@@ -2,6 +2,11 @@ import 'dart:ui';
 
 import 'package:easy_localization/easy_localization.dart';
 
+extension LocalizationX on String {
+  String localized({List<String>? args, Map<String, String>? namedArgs}) =>
+      this.tr(args: args, namedArgs: namedArgs);
+}
+
 /// This class holds all the localization keys for the application.
 ///
 /// Using this class provides a centralized and type-safe way to manage
@@ -9,16 +14,18 @@ import 'package:easy_localization/easy_localization.dart';
 ///
 /// ## Usage
 ///
-/// Simply access the desired string via a constgetter:
+/// Access the desired string via a constant key and localize it with
+/// [LocalizationX.localized]:
 ///
 /// ```dart
-/// Text(LocalizationKeys.welcome)
+/// Text(LocalizationKeys.welcome.localized)
 /// ```
 ///
-/// For strings with arguments, use the corresponding method:
+/// For strings with arguments, use [LocalizationX.trArgs] or
+/// [LocalizationX.trNamed]:
 ///
 /// ```dart
-/// Text(LocalizationKeys.msgArgs(name: 'John', type: 'User'))
+/// Text('msg'.trNamed({'name': 'John', 'type': 'User'}))
 /// ```
 ///
 /// To access raw (non-localized) error keys, use the [ErrorLocalizationKeys] class.
@@ -145,7 +152,7 @@ abstract class LocalizationKeys {
   // Password Validation
   static const String passwordRequired = 'passwordRequired';
   static String passwordMinLength(int length) =>
-      'passwordMinLength'.tr(args: ['$length']);
+      'passwordMinLength'.localized(args: ['$length']);
   static const String passwordRequireUppercase = 'passwordRequireUppercase';
   static const String passwordRequireLowercase = 'passwordRequireLowercase';
   static const String passwordRequireNumber = 'passwordRequireNumber';
@@ -156,9 +163,9 @@ abstract class LocalizationKeys {
   // Username Validation
   static const String usernameRequired = 'usernameRequired';
   static String usernameMinLength(int length) =>
-      'usernameMinLength'.tr(args: ['$length']);
+      'usernameMinLength'.localized(args: ['$length']);
   static String usernameMaxLength(int length) =>
-      'usernameMaxLength'.tr(args: ['$length']);
+      'usernameMaxLength'.localized(args: ['$length']);
   static String usernameInvalidCharacters({
     required bool allowNumbers,
     required bool allowUnderscores,
@@ -220,7 +227,7 @@ abstract class LocalizationKeys {
   static const String invalidCredentials = 'invalidCredentials';
   static const String environmentChanged = 'environmentChanged';
   static String switchedToEnv(String envName) =>
-      'switchedToEnv'.tr(args: [envName]);
+      'switchedToEnv'.localized( args: [envName]);
 
   // ===========================================================================
   // Home
@@ -257,12 +264,12 @@ abstract class LocalizationKeys {
   /// Example of a message with positional arguments.
   /// Expects a translation string like: "My name is {} and I am a {}."
   static String msgArgs({required dynamic name, required dynamic type}) =>
-      'msg'.tr(args: ['$name', '$type']);
+      'msg'.localized(args: ['$name', '$type']);
 
   /// Example of a message with named arguments.
   /// Expects a translation string like: "My name is {name} and I am a {type}."
   static String msgNamed({required dynamic name, required dynamic type}) =>
-      'msg_named'.tr(namedArgs: {'name': '$name', 'type': '$type'});
+      'msg_named'.localized(namedArgs: {'name': '$name', 'type': '$type'});
 
   /// Example of a message with both positional and named arguments.
   /// Expects a translation string like: "{} is a {lang} localization package."
@@ -310,7 +317,6 @@ abstract class LocalizationKeys {
   /// Example of using arguments with a date.
   /// Expects a translation string like: "INFO: the date today is {currentDate}."
   /// Example Output: INFO: the date today is 2020-11-27T16:40:42.657.
-  static String dateLogging() => 'dateLogging'.tr(
-    namedArgs: {'currentDate': DateTime.now().toIso8601String()},
-  );
+  static String dateLogging() =>
+      'dateLogging'.localized(namedArgs: {'currentDate': DateTime.now().toIso8601String()});
 }

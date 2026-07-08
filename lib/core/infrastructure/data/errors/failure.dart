@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:easy_localization/easy_localization.dart';
 
 import '../../../assets/localization_keys.dart';
 part 'exceptions.dart';
@@ -18,7 +17,7 @@ class Failure extends Equatable implements Exception {
 
   /// Returns a localized string representation of the failure for display.
   @override
-  String toString() => "Exception: ${message.tr()}";
+  String toString() => "Exception: ${message.localized}";
 
   /// Handles a dynamic error and converts it into a standardized [Exception].
   ///
@@ -145,5 +144,5 @@ enum FailureType implements Equatable, Failure {
 
   /// Returns a localized string representation of the failure for display.
   @override
-  String toString() => "Failure: ${message.tr()}";
+  String toString() => "Failure: ${message.localized}";
 }
