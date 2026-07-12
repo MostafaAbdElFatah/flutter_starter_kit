@@ -8,17 +8,17 @@ export 'package:go_router/go_router.dart';
 export 'assets/assets.dart';
 
 // ================================
+//            constants
+// ================================
+
+export 'constants/app_colors.dart';
+
+// ================================
 //            components
 // ================================
 
 export 'components/components.dart';
 
-
-// ================================
-//            constants
-// ================================
-
-export 'constants/app_colors.dart';
 
 // ================================
 //            extensions

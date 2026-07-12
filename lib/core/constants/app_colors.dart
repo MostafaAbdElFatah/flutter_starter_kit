@@ -1,48 +1,36 @@
 import 'package:flutter/material.dart';
 
-class AppColors{
+import '../theme/palette/brand_colors.dart';
+import '../theme/palette/light_palette.dart';
 
+/// Legacy static color tokens kept for existing shared widgets.
+///
+/// New UI should prefer [ColorScheme] and the theme extensions exposed from
+/// `core/theme`, but these aliases preserve compatibility while components are
+/// migrated gradually.
+abstract final class AppColors {
   AppColors._();
 
-  static const primary = surfieGreen;
-  static const secondary = pigmentGreen;
-  static const backgroundColor = white;
+  static const Color primary = BrandColors.accentGreen;
+  static const Color secondary = BrandColors.brandGold;
+  static const Color red = BrandColors.errorRed;
 
-  static const surf = Color(0xffB8D9C4);
-  static const surfieGreen = Color(0xff007577);
-  static const pigmentGreen = Color(0xff009F50);
-  static const seaGreen = Color(0xff2E8B57);
+  static const Color white = BrandColors.white;
+  static const Color black = BrandColors.black;
 
-  static const white = Colors.white;
-  static const clearDay = Color(0xffF0F7F7);
-  static const gainsboro = Color(0xffE3E3E3);
-  static const solitude = Color(0xffEFF1F5);
-  static const whiteSmoke = Color(0xffE9E9E9);
-  static const snowWhite = Color(0xffF8F8F8);
+  static const Color backgroundColor = LightPalette.background;
+  static const Color silver = LightPalette.borderStrong;
+  static const Color surfieGreen = BrandColors.accentGreen;
 
-  static const black = Colors.black;
-  static const blackRussian = Color(0xff1C1B1F);
-  static const nero = Color(0xff231F20);
-
-  static const pineGlade = Color(0xffBEBF7D);
-
-  static const silver = Color(0xffBCBCBC);
-
-  static const darkSlate = Color(0xff495252);
-
-  static const gray = Color(0xff808080);
-  static const grey = Color(0xff797979);
-  static const suvaGrey = Color(0xff8F8F8F);
-  static const spunPearl = Color(0xffA09CAB);
-
-
-
-  static const dodgerBlue  = Color(0xff1877F2);
-  static const purpleNavy  = Color(0xff4B4E85);
-  static const pastelIndigo  = Color(0xff8385B2);
-
-
-  static const red = Color(0xffEE0000);
-  static const alizarin = Color(0xffE52222);
-  static const fireEngineRed = Color(0xffC61D23);
+  static const Color blackRussian = Color(0xFF1C1B1F);
+  static const Color spunPearl = Color(0xFFA09CAB);
+  static const Color whiteSmoke = Color(0xFFF5F5F5);
+  static const Color solitude = Color(0xFFEFF1F5);
+  static const Color fireEngineRed = BrandColors.errorRed;
+  static const Color purpleNavy = Color(0xFF4E4B7A);
+  static const Color pastelIndigo = Color(0xFF8685D8);
+  static const Color blueWhite = Color(0xFFEAF4FF);
+  static const Color chablis = Color(0xFFFFF4F4);
+  static const Color chineseSilver = Color(0xFFCCCCCC);
+  static const Color sweetGrey = Color(0xFFB6B6B6);
 }
