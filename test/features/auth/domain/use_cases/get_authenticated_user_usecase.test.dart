@@ -23,27 +23,28 @@ void main() {
   );
 
   group('GetAuthenticatedUserUseCase', () {
-    test('should return the authenticated user if repository returns a user', () async {
+    test(
+      'should return the authenticated user if repository returns a user',
+      () {
+        // Arrange
+        when(mockRepository.getAuthenticatedUser()).thenReturn(testUser);
+
+        // Act
+        final result = usecase(NoParams());
+
+        // Assert
+        expect(result, equals(testUser));
+        verify(mockRepository.getAuthenticatedUser()).called(1);
+        verifyNoMoreInteractions(mockRepository);
+      },
+    );
+
+    test('should return null if no authenticated user', () {
       // Arrange
-      when(mockRepository.getAuthenticatedUser())
-          .thenReturn(testUser);
+      when(mockRepository.getAuthenticatedUser()).thenReturn(null);
 
       // Act
-      final result = await usecase(NoParams());
-
-      // Assert
-      expect(result, equals(testUser));
-      verify(mockRepository.getAuthenticatedUser()).called(1);
-      verifyNoMoreInteractions(mockRepository);
-    });
-
-    test('should return null if no authenticated user', () async {
-      // Arrange
-      when(mockRepository.getAuthenticatedUser())
-          .thenReturn(null);
-
-      // Act
-      final result = await usecase(NoParams());
+      final result = usecase(NoParams());
 
       // Assert
       expect(result, isNull);
@@ -51,10 +52,9 @@ void main() {
       verifyNoMoreInteractions(mockRepository);
     });
 
-    test('should propagate exceptions from repository', () async {
+    test('should propagate exceptions from repository', () {
       // Arrange
-      when(mockRepository.getAuthenticatedUser())
-          .thenReturn(null);
+      when(mockRepository.getAuthenticatedUser()).thenReturn(null);
 
       // Act & Assert
       expect(usecase(NoParams()), isNull);

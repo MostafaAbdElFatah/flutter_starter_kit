@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Bustani (Dev)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=APP_ENV=dev"
+      ]
+    },
+    {
+      "name": "Bustani (Stage)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=APP_ENV=stage"
+      ]
+    },
+    {
+      "name": "Bustani (Prod)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=APP_ENV=prod"
+      ]
+    }
+  ]
+}

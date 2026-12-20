@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 
 import '../../assets/fonts.dart';
 import 'text_style_extensions.dart';

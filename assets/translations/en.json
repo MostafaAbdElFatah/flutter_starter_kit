@@ -210,6 +210,7 @@
 
 
     "logout": "Logout",
+    "logoutWarning": "Are you sure you want to logout?",
     "deleteAccount": "Delete Account",
     "deleteAccountConfirmation": "Are you sure you want to delete your account? This action cannot be undone.",
     "deleteAccountWarning": "Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently deleted.",

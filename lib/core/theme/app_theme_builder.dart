@@ -1,4 +1,7 @@
+// Third-party packages still target flutter/material.dart and flutter/cupertino.dart types rather than standalone UI packages.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/services.dart';
 
