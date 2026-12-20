@@ -1,9 +1,13 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/components/text_fields/text_fields.dart';
 import '../../../../core/assets/localization_keys.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/router/app_router.dart';
 import '../../../../core/utils/validators/password_validator.dart';
 import '../cubit/auth_cubit.dart';
@@ -30,16 +34,15 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(LocalizationKeys.login)),
+      appBar: AppBar(title: Text(LocalizationKeys.login.localized())),
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
             // Navigate to home
             context.go('/');
           } else if (state is AuthError) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         builder: (context, state) {
@@ -52,6 +55,7 @@ class _LoginPageState extends State<LoginPage> {
               key: _formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   EmailTextField(controller: _emailController),
                   const SizedBox(height: 16),
@@ -75,12 +79,12 @@ class _LoginPageState extends State<LoginPage> {
                         );
                       }
                     },
-                    child: Text(LocalizationKeys.login),
+                    child: Text(LocalizationKeys.login.localized()),
                   ),
                   const SizedBox(height: 24),
                   TextButton(
                     onPressed: () => GoRouter.of(context).pushRegister(),
-                    child: const Text('Go to Register'),
+                    child: Text(LocalizationKeys.register.localized()),
                   ),
                 ],
               ),

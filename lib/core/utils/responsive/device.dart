@@ -1,3 +1,5 @@
+/// Coarse device/form-factor class derived from screen width, used to drive
+/// responsive layout decisions. See [Device.fromWidth] for the breakpoints.
 enum Device {
   mobile,
   miniTablet,
@@ -5,11 +7,22 @@ enum Device {
   desktop,
   web;
 
+  /// True for phone-sized screens.
   bool get isMobile => this == mobile;
+
+  /// True for either tablet size ([miniTablet] or [largeTablet]).
   bool get isTablet => this == miniTablet || this == largeTablet;
+
+  /// True for small tablets (≥600px).
   bool get isMiniTablet => this == miniTablet;
+
+  /// True for large tablets (≥900px).
   bool get isLargeTablet => this == largeTablet;
+
+  /// True for desktop-sized screens (≥1200px).
   bool get isDesktop => this == desktop;
+
+  /// True for very wide/web screens (≥1440px).
   bool get isWeb => this == web;
 
   /// Factory to detect device based on screen width

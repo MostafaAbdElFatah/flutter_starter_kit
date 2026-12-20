@@ -12,7 +12,12 @@ import '../entities/environment.dart';
 /// providing a clean and testable interface for the presentation layer.
 @lazySingleton
 final class UpdateEnvironmentConfigUseCase
-    extends AsyncUseCase<EnvironmentRepository, void, EnvironmentConfigUpdateParams> {
+    extends
+        AsyncUseCase<
+          EnvironmentRepository,
+          void,
+          EnvironmentConfigUpdateParams
+        > {
   /// Creates an instance of [UpdateEnvironmentConfigUseCase].
   ///
   /// Requires an [EnvironmentRepository] to be injected.
@@ -31,7 +36,7 @@ final class UpdateEnvironmentConfigUseCase
       repository.updateConfiguration(params);
 }
 
-class EnvironmentConfigUpdateParams extends Equatable{
+class EnvironmentConfigUpdateParams extends Equatable {
   final Environment environment;
   final BaseUrlConfig? baseUrlConfig;
   const EnvironmentConfigUpdateParams(this.environment, {this.baseUrlConfig});

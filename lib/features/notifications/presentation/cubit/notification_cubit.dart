@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../core/infrastructure/domain/use_cases/usecase.dart';
@@ -27,15 +27,11 @@ class NotificationCubit extends BaseCubit<NotificationState> {
   final CancelAllNotificationsUseCase _cancelAllNotificationsUseCase;
 
   NotificationCubit({
-    required ShowNotificationUseCase showNotificationUseCase,
-    required ScheduleNotificationUseCase scheduleNotificationUseCase,
-    required CancelNotificationUseCase cancelNotificationUseCase,
-    required CancelAllNotificationsUseCase cancelAllNotificationsUseCase,
-  })  : _showNotificationUseCase = showNotificationUseCase,
-        _scheduleNotificationUseCase = scheduleNotificationUseCase,
-        _cancelNotificationUseCase = cancelNotificationUseCase,
-        _cancelAllNotificationsUseCase = cancelAllNotificationsUseCase,
-        super(NotificationInitial());
+    required this._showNotificationUseCase,
+    required this._scheduleNotificationUseCase,
+    required this._cancelNotificationUseCase,
+    required this._cancelAllNotificationsUseCase,
+  }) : super(NotificationInitial());
 
   /// A static helper to retrieve the cubit from the widget tree.
   static NotificationCubit of(BuildContext context, {bool listen = false}) =>

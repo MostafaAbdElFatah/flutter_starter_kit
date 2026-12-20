@@ -1,6 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
 
-
 import '../../core.dart';
 
 /// Position of the icon relative to the text.
@@ -127,8 +126,8 @@ class IconTextElevatedButton extends StatelessWidget {
 
   Widget _buildText(BuildContext context, bool isEnabled) {
     final baseColor = isEnabled
-        ? (titleColor ?? AppColors.white)
-        : Theme.of(context).disabledColor;
+        ? (titleColor ?? context.colors.onPrimary)
+        : context.colors.textDisabled;
 
     return Flexible(
       child: Column(
@@ -139,7 +138,12 @@ class IconTextElevatedButton extends StatelessWidget {
             maxLines: 1,
             group: group,
             overflow: TextOverflow.ellipsis,
-            style: titleStyle ?? baseColor.bold(fontSize: 16),
+            style:
+                titleStyle ??
+                context.cardTitle.copyWith(
+                  color: baseColor,
+                  fontWeight: AppFontWeights.bold,
+                ),
           ),
           if (subTitle != null) ...[
             SizedBox(height: 2.h),
@@ -148,7 +152,8 @@ class IconTextElevatedButton extends StatelessWidget {
               maxLines: 1,
               group: group,
               overflow: TextOverflow.ellipsis,
-              style: subTitleStyle ?? baseColor.regular(fontSize: 12),
+              style:
+                  subTitleStyle ?? context.caption.copyWith(color: baseColor),
             ),
           ],
         ],
@@ -182,8 +187,8 @@ class IconTextElevatedButton extends StatelessWidget {
       icon!,
       size: size,
       color: isEnabled
-          ? iconColor ?? titleColor ?? AppColors.white
-          : Theme.of(context).disabledColor,
+          ? iconColor ?? titleColor ?? context.colors.onPrimary
+          : context.colors.textDisabled,
     );
   }
 }

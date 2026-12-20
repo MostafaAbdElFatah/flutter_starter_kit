@@ -3,8 +3,11 @@ import '../../core.dart';
 class RatingView extends StatefulWidget {
   final int rate;
   final void Function(int rate) onValueChange;
-  const RatingView(
-      {super.key, required this.rate, required this.onValueChange});
+  const RatingView({
+    super.key,
+    required this.rate,
+    required this.onValueChange,
+  });
 
   @override
   State<RatingView> createState() => _RatingViewState();
@@ -34,8 +37,9 @@ class _RatingViewState extends State<RatingView> {
             child: SvgIcon(
               size: 15,
               padding: EdgeInsets.zero,
-              svgAssetPath:
-                  index < _rating ? SvgIcons.halfStar : SvgIcons.starBorder,
+              svgAssetPath: index < _rating
+                  ? SvgIcons.halfStar
+                  : SvgIcons.starBorder,
             ),
           ),
         );

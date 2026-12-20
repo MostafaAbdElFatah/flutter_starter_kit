@@ -34,7 +34,13 @@ class IconTextRow extends StatelessWidget {
         ],
         Text(
           text,
-          style: style ?? AppColors.white.medium(fontSize: fontSize ?? 12),
+          style:
+              style ??
+              context.caption.copyWith(
+                color: context.colors.textOnMedia,
+                fontSize: fontSize ?? AppFontSizes.sm,
+                fontWeight: AppFontWeights.medium,
+              ),
         ),
         if (!prefix) ...[
           const SizedBox(width: 10),

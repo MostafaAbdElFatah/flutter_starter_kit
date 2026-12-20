@@ -23,15 +23,17 @@ class DropdownTile extends StatelessWidget {
           Expanded(
             child: Text(
               item,
-              style: AppColors.white.regular(fontSize: 12),
+              style: context.caption.copyWith(
+                color: context.colors.textOnMedia,
+              ),
             ),
           ),
           SizedBox(width: 20.w),
           if (isSelected)
             CircleAvatar(
               radius: 5.w,
-              backgroundColor: AppColors.white,
-            )
+              backgroundColor: context.colors.textOnMedia,
+            ),
         ],
       ),
     );

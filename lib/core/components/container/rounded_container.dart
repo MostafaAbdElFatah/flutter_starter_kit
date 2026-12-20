@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../constants/app_colors.dart';
+import '../../core.dart';
 
 /// A customizable container with rounded corners, optional border, and shadow.
 ///
@@ -120,8 +118,8 @@ class RoundedContainer extends StatelessWidget {
                 ? Border.all(
                     // Sets the border width (default: 1)
                     width: borderWidth ?? 1,
-                    // Sets the border color (default: AppColors.silver)
-                    color: borderColor ?? AppColors.silver,
+                    // Sets the border color (default: context.colors.borderStrong)
+                    color: borderColor ?? context.colors.borderStrong,
                   )
                 : null),
         boxShadow:
@@ -129,8 +127,8 @@ class RoundedContainer extends StatelessWidget {
             (applyShadow
                 ? [
                     BoxShadow(
-                      // Shadow color with opacity
-                      color: Colors.grey.withValues(alpha: 0.5),
+                      // Shadow color from design system
+                      color: context.colors.shadow,
                       // Vertical offset for shadow
                       offset: const Offset(0, 3),
                       // How soft the shadow is

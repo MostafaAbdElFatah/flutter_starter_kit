@@ -44,10 +44,7 @@ class CircleContainer extends StatelessWidget {
         shape: CircleBorder(
           side: borderColor == null
               ? BorderSide.none
-              : BorderSide(
-                  color: borderColor!,
-                  width: borderWidth,
-                ),
+              : BorderSide(color: borderColor!, width: borderWidth),
         ),
       ),
       child: child,
@@ -76,15 +73,18 @@ class CircleNumContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleContainer(
       size: 30.w,
-      background: background ?? Theme.of(context).primaryColor,
+      background: background ?? context.colors.primary,
       borderColor: borderColor,
       borderWidth: borderWidth,
       child: AutoSizeText(
-        "$number",
+        '$number',
         maxLines: 1,
         minFontSize: 5,
         group: group,
-        style: AppColors.white.bold(fontSize: 14).copyWith(color: textColor),
+        style: context.bodySmall.copyWith(
+          fontWeight: AppFontWeights.bold,
+          color: textColor ?? context.colors.onPrimary,
+        ),
       ),
     );
   }

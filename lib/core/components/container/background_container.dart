@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -44,7 +46,6 @@ class BackgroundContainer extends StatelessWidget {
   /// of a particular [ShapeDecoration], consider using a [ClipPath] widget.
   final Decoration? decoration;
 
-
   // ================================
   //        Constructor
   // ================================
@@ -64,11 +65,12 @@ class BackgroundContainer extends StatelessWidget {
     this.fit = BoxFit.contain,
     this.padding,
     this.margin,
-    this.child, this.decoration,
+    this.child,
+    this.decoration,
   }) : assert(
-          svgAssetPath != null || imageAssetPath != null,
-          'Either svgAssetPath or imageAssetPath must be provided.',
-        );
+         svgAssetPath != null || imageAssetPath != null,
+         'Either svgAssetPath or imageAssetPath must be provided.',
+       );
 
   // ================================
   //            Build
@@ -80,15 +82,11 @@ class BackgroundContainer extends StatelessWidget {
       children: [
         // Display the SVG image as the background, filling the available space.
         if (svgAssetPath != null)
-          Positioned.fill(
-            child: SvgPicture.asset(svgAssetPath!, fit: fit),
-          ),
+          Positioned.fill(child: SvgPicture.asset(svgAssetPath!, fit: fit)),
 
         // Display the SVG image as the background, filling the available space.
         if (imageAssetPath != null)
-          Positioned.fill(
-            child: Image.asset(imageAssetPath!, fit: fit),
-          ),
+          Positioned.fill(child: Image.asset(imageAssetPath!, fit: fit)),
 
         // Display the child widget with optional padding and margin.
         Positioned.fill(

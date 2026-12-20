@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../constants/app_colors.dart';
-import '../../extensions/text_styles/color_text_style_extensions.dart';
-import '../loading/custom_loading_indicator.dart';
+import '../../core.dart';
 
 /// A highly customizable elevated button widget with support for loading states,
 /// text labels, or custom child widgets.
@@ -121,7 +117,7 @@ class FlexibleElevatedButton extends StatelessWidget {
       return Center(
         child: CustomLoadingIndicator(
           backgroundColor: backgroundColor,
-          colors: [textColor ?? AppColors.white],
+          colors: [textColor ?? context.colors.onPrimary],
         ),
       );
     }
@@ -136,7 +132,7 @@ class FlexibleElevatedButton extends StatelessWidget {
         // Apply custom or default padding.
         padding: padding ?? _defaultPadding(),
         // Display the appropriate content (label or child).
-        child: _getButtonContent(),
+        child: _getButtonContent(context),
       ),
     );
   }
@@ -146,7 +142,7 @@ class FlexibleElevatedButton extends StatelessWidget {
   // ================================
 
   /// Returns the appropriate content for the button (either a text label or a custom child widget).
-  Widget _getButtonContent() {
+  Widget _getButtonContent(BuildContext context) {
     if (label != null) {
       return Text(
         label!,
@@ -155,7 +151,7 @@ class FlexibleElevatedButton extends StatelessWidget {
         // Handle text overflow with ellipsis.
         overflow: TextOverflow.ellipsis,
         // Apply custom or default text style.
-        style: _textStyle,
+        style: _textStyle(context),
       );
     } else {
       return child!; // Return the provided child widget.
@@ -163,9 +159,13 @@ class FlexibleElevatedButton extends StatelessWidget {
   }
 
   /// Returns the text style, combining custom and default styles (only applicable if `label` is provided).
-  TextStyle get _textStyle {
+  TextStyle _textStyle(BuildContext context) {
     return textStyle ??
-        AppColors.white.medium(fontSize: 16).copyWith(color: textColor);
+        context.buttonText.copyWith(
+          fontSize: AppFontSizes.lg,
+          fontWeight: AppFontWeights.medium,
+          color: textColor ?? context.colors.onPrimary,
+        );
   }
 
   /// Returns the button style, combining custom and default styles.
@@ -274,7 +274,7 @@ class FlexibleElevatedButton2 extends StatelessWidget {
       return Center(
         child: CustomLoadingIndicator(
           backgroundColor: backgroundColor,
-          colors: [textColor ?? AppColors.white],
+          colors: [textColor ?? context.colors.onPrimary],
         ),
       );
     }
@@ -295,7 +295,7 @@ class FlexibleElevatedButton2 extends StatelessWidget {
           // Handle text overflow with ellipsis.
           overflow: TextOverflow.ellipsis,
           // Apply custom or default text style.
-          style: _textStyle,
+          style: _textStyle(context),
         ),
       ),
     );
@@ -306,11 +306,14 @@ class FlexibleElevatedButton2 extends StatelessWidget {
   // ================================
 
   /// Returns the text style, combining custom and default styles.
-  TextStyle get _textStyle {
+  TextStyle _textStyle(BuildContext context) {
     return textStyle ??
-        AppColors.white.medium(fontSize: 16).copyWith(color: textColor);
+        context.buttonText.copyWith(
+          fontSize: AppFontSizes.lg,
+          fontWeight: AppFontWeights.medium,
+          color: textColor ?? context.colors.onPrimary,
+        );
   }
-
 
   /// Returns the button style, combining custom and default styles.
   ButtonStyle? _getButtonStyle(BuildContext context) {

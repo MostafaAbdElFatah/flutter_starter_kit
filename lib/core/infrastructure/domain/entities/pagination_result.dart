@@ -3,7 +3,7 @@ class PaginatedResult<T> {
   const PaginatedResult({
     required this.items,
     required this.currentPage,
-    required this.totalPages,
+    required this.lastPage,
   });
 
   /// The list of has items returned for this page.
@@ -13,5 +13,5 @@ class PaginatedResult<T> {
   final int currentPage;
 
   /// The total number of pages available.
-  final int totalPages;
+  final int lastPage;
 }

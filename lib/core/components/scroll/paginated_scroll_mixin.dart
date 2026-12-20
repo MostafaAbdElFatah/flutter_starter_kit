@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../extensions/scroll/scroll_controller_extension.dart';
 
-
 /// A reusable mixin for screens that need paginated scrolling.
 mixin PaginatedScrollMixin<T extends StatefulWidget> on State<T> {
   bool _initialized = false;

@@ -19,10 +19,9 @@ class DeviceServices {
   /// Requires a [DeviceInfoPlugin] instance to be injected, which is typically
   /// provided by a dependency injection framework.
   DeviceServices({
-    required PlatformChecker platformChecker,
-    required DeviceInfoPlugin deviceInfoPlugin,
-  }) : _platformChecker = platformChecker,
-       _deviceInfoPlugin = deviceInfoPlugin;
+    required this._platformChecker,
+    required this._deviceInfoPlugin,
+  });
 
   /// Returns the device model identifier.
   ///

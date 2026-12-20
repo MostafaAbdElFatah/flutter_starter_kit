@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/extensions/iterable/json_parsing_extensions.dart';
 import 'user_model.dart';
 
-
 /// Represents the user and token data returned upon successful authentication.
 ///
 /// This class is designed to be immutable and supports value-based equality.

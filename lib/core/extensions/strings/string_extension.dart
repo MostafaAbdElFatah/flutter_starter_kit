@@ -2,6 +2,11 @@ import 'package:flutter/services.dart';
 
 import '../../assets/fonts.dart';
 
+extension SearchQueryValidation on String {
+  /// Returns true if the query is valid for searching
+  bool get isValidSearchQuery => isNotEmpty && length >= 2;
+}
+
 /// Extension methods for the [String] class to handle common
 /// formatting and conversion tasks.
 extension StringX on String {
@@ -13,6 +18,52 @@ extension StringX on String {
   String get formatPhone {
     // Note: Replaced 'input' with 'this' to reference the current string.
     return replaceAll(RegExp(r'\D'), '');
+  }
+
+  /// Converts digits in the string.
+  ///
+  /// If [toArabic] is true → converts English digits (0-9) to Arabic (٠-٩).
+  /// If false → converts Arabic digits (٠-٩) to English (0-9).
+  ///
+  /// Example:
+  /// `"123".convertDigits(true)` → `"١٢٣"`
+  /// `"١٢٣".convertDigits(false)` → `"123"`
+  String convertDigits({required bool toArabic}) {
+    return toArabic ? toArabicDigits : toEnglishDigits;
+  }
+
+  /// Converts English digits (0-9) to Arabic digits (٠-٩).
+  ///
+  /// Example:
+  /// `"2026".toArabicDigits` → `"٢٠٢٦"`
+  String get toArabicDigits {
+    const english = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    String output = this;
+
+    for (int i = 0; i < english.length; i++) {
+      output = output.replaceAll(english[i], arabic[i]);
+    }
+
+    return output;
+  }
+
+  /// Converts Arabic digits (٠-٩) to English digits (0-9).
+  ///
+  /// Example:
+  /// `"٢٠٢٦".toEnglishDigits` → `"2026"`
+  String get toEnglishDigits {
+    const english = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    String output = this;
+
+    for (int i = 0; i < arabic.length; i++) {
+      output = output.replaceAll(arabic[i], english[i]);
+    }
+
+    return output;
   }
 
   /// Formats a numeric string into an international phone format.
@@ -28,8 +79,9 @@ extension StringX on String {
     final digits = replaceAll(RegExp(r'\D'), '');
 
     // Expecting: countryCode + 9 digits (e.g. 966501231234)
-    if (digits.length < 9)
+    if (digits.length < 9) {
       return this; // Fallback if input doesn't meet minimum length
+    }
 
     final part1 = substring(0, 2); // 50
     final part2 = substring(2, 5); // 123
@@ -44,7 +96,7 @@ extension StringX on String {
   /// It automatically adds 'ff' (full opacity) if an alpha channel is missing.
   ///
   /// Throws a [FormatException] if the string is not a valid hex color.
-  Color get color {
+  Color get _color {
     final buffer = StringBuffer();
     // If it's a standard 6-char hex, prepend 'ff' for 100% opacity
     if (length == 6 || (length == 7 && startsWith('#'))) {
@@ -52,6 +104,20 @@ extension StringX on String {
     }
     buffer.write(replaceFirst('#', ''));
     return Color(int.parse(buffer.toString(), radix: 16));
+  }
+}
+
+// Extension methods for nullable strings
+extension StringNullableX on String? {
+  Color resolveColor({required Color fallback}) {
+    if (this != null && this!.isNotEmpty) {
+      try {
+        return this!._color;
+      } on FormatException {
+        return fallback;
+      }
+    }
+    return fallback;
   }
 }
 
@@ -80,12 +146,12 @@ extension StringUtils on String {
           body {
             font-family: 'Cairo';
             font-size: ${14}px;
-            color: #ffffff;
+            color: #000000;
             direction: rtl;
           }
       
           p, div, span {
-            color: #ffffff;
+            color: #000000;
             text-align: justify;
             text-justify: inter-word;
             line-height: 1.7;

@@ -1,6 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:rxdart/rxdart.dart';
 
 /// A generic base Bloc that can be extended by all feature-specific blocs.
@@ -16,8 +16,7 @@ abstract class BaseBloc<EventType, StateType>
   static T of<T extends Bloc<dynamic, dynamic>>(
     BuildContext context, {
     bool listen = false,
-  }) =>
-      BlocProvider.of<T>(context, listen: listen);
+  }) => BlocProvider.of<T>(context, listen: listen);
 
   // Helper function for debouncing
   EventTransformer<T> debounce<T>([
@@ -32,11 +31,14 @@ abstract class BaseBloc<EventType, StateType>
     required bool Function(E event) shouldDebounce,
   }) {
     return (events, mapper) {
-      final immediate =
-          events.where((e) => !shouldDebounce(e)).switchMap(mapper);
+      final immediate = events
+          .where((e) => !shouldDebounce(e))
+          .switchMap(mapper);
 
-      final debounced =
-          events.where(shouldDebounce).debounceTime(duration).switchMap(mapper);
+      final debounced = events
+          .where(shouldDebounce)
+          .debounceTime(duration)
+          .switchMap(mapper);
 
       return MergeStream([immediate, debounced]);
     };

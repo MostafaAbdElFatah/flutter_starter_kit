@@ -72,11 +72,17 @@ class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
         elevation: elevation,
         centerTitle: centerTitle,
         backgroundColor: backgroundColor ?? Colors.transparent,
-        iconTheme: IconThemeData(color: AppColors.black),
+        iconTheme: IconThemeData(color: context.colors.textPrimary),
 
         title:
             customTitle ??
-            Text(title ?? '', style: AppColors.black.bold(fontSize: 16)),
+            Text(
+              title ?? '',
+              style: context.cardTitle.copyWith(
+                color: context.colors.textPrimary,
+                fontWeight: AppFontWeights.bold,
+              ),
+            ),
       ),
     );
   }

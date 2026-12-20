@@ -34,13 +34,12 @@ abstract class RemoteDataSource {
 
   /// Creates a new [RemoteDataSource] instance.
   ///
-  /// - [apiClient]: The API client for making network requests.
-  /// - [connectivity]: The connectivity checker for network status.
+  /// - [_apiClient]: The API client for making network requests.
+  /// - [_connectivity]: The connectivity checker for network status.
   const RemoteDataSource({
-    required APIClient apiClient,
-    required NetworkConnectivity connectivity,
-  })  : _apiClient = apiClient,
-        _connectivity = connectivity;
+    required this._apiClient,
+    required this._connectivity,
+  });
 
   /// Ensures that the device has internet connectivity.
   ///
@@ -104,6 +103,8 @@ abstract class RemoteDataSource {
   /// - [T]: The type of the model to be returned.
   /// - [target]: The [APIEndpoint] defining the API request details.
   /// - [mapper]: A callback to convert JSON into an instance of [T].
+  /// - [isFormData]: Whether the request body should be sent as form data
+  ///   (default: false). Required by endpoints that carry a file upload.
   ///
   /// Returns: A [Future] containing a [TypedAPIResponse<T>] on success.
   ///
@@ -114,16 +115,17 @@ abstract class RemoteDataSource {
   Future<TypedAPIResponse<T>> getSingle<T>({
     required APIEndpoint target,
     required T Function(Map<String, dynamic>) mapper,
-  }) =>
-      fetch<TypedAPIResponse<T>>(
-        target: target,
-        mapper: (statusCode, message, json) => TypedAPIResponse<T>.fromJson(
-          statusCode: statusCode,
-          message: message,
-          json: json,
-          itemFromJson: mapper,
-        ),
-      );
+    bool isFormData = false,
+  }) => fetch<TypedAPIResponse<T>>(
+    target: target,
+    isFormData: isFormData,
+    mapper: (statusCode, message, json) => TypedAPIResponse<T>.fromJson(
+      statusCode: statusCode,
+      message: message,
+      json: json,
+      itemFromJson: mapper,
+    ),
+  );
 
   /// Fetches a list of items from the specified [APIEndpoint] and decodes each into [T].
   ///
@@ -150,14 +152,13 @@ abstract class RemoteDataSource {
   Future<ListAPIResponse<T>> getList<T>({
     required APIEndpoint target,
     required T Function(Map<String, dynamic>) mapper,
-  }) =>
-      fetch<ListAPIResponse<T>>(
-        target: target,
-        mapper: (statusCode, message, json) => ListAPIResponse<T>.fromJson(
-          statusCode: statusCode,
-          message: message,
-          json: json,
-          itemFromJson: mapper,
-        ),
-      );
+  }) => fetch<ListAPIResponse<T>>(
+    target: target,
+    mapper: (statusCode, message, json) => ListAPIResponse<T>.fromJson(
+      statusCode: statusCode,
+      message: message,
+      json: json,
+      itemFromJson: mapper,
+    ),
+  );
 }

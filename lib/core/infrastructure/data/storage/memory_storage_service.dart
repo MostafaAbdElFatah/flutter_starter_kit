@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:collection';
+
 import 'package:injectable/injectable.dart';
 
 import '../../../utils/log.dart';
@@ -14,8 +15,8 @@ import 'storage_service.dart';
 @LazySingleton(as: MemoryCacheService)
 class MemoryStorageService implements MemoryCacheService {
   MemoryStorageService({
-    this.maxEntries = 256,
-    this.defaultTtl = const Duration(minutes: 15),
+    @ignoreParam this.maxEntries = 256,
+    @ignoreParam this.defaultTtl = const Duration(minutes: 15),
   });
 
   final int maxEntries;
@@ -56,6 +57,7 @@ class MemoryStorageService implements MemoryCacheService {
   @override
   Future<void> delete(dynamic key) async => _store.remove(key);
 
+  @override
   void deleteByPrefix(String prefix) {
     if (prefix.isEmpty) return;
     _store.removeWhere((key, value) => key.startsWith(prefix));

@@ -23,11 +23,11 @@ class APIConfig extends Equatable {
 
   /// Creates a new [AppConfig] instance.
   const APIConfig({
-    required String baseUrl,
+    required this._baseUrl,
     required this.apiKey,
     required this.environment,
     required this.baseUrlConfig,
-  }) : _baseUrl = baseUrl;
+  });
 
   /// The display name of the application, which varies by environment.
   String get appName => environment.appName;

@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -56,13 +57,11 @@ extension LocationPermissionExtension on LocationPermission {
   bool get isDeniedForever => this == LocationPermission.deniedForever;
 }
 
-
 /// Extension on the [Position] class from the geolocator package.
 ///
 /// This provides convenient mapping methods to convert geographic coordinates
 /// into common format objects used for mapping and location services.
 extension PositionExtension on Position {
-
   /// Converts the [Position] into a [LatLng] object.
   ///
   /// This is typically used for integrating with Google Maps or other

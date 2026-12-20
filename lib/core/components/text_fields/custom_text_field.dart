@@ -208,11 +208,13 @@ class CustomTextField extends StatelessWidget {
       onTap: onTap,
       onSaved: onSaved,
       onChanged: onChanged,
-      validator: validator,
+      validator: validator != null
+          ? (value) => validator!(value)?.localized()
+          : null,
       onTapOutside: onTapOutside,
       onFieldSubmitted: onFieldSubmitted,
       onEditingComplete: onEditingComplete,
-      style: AppColors.white.regular(fontSize: 16),
+      style: context.body.copyWith(color: context.colors.textPrimary),
       textAlignVertical: prefixIcon != null || suffixIcon != null
           ? TextAlignVertical.center
           : null,

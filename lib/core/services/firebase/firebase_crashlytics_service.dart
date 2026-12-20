@@ -13,8 +13,7 @@ import 'firebase_service.dart';
 /// out of feature code.
 @lazySingleton
 class FirebaseCrashlyticsService {
-  FirebaseCrashlyticsService({required FirebaseService firebaseService})
-    : _firebaseService = firebaseService;
+  FirebaseCrashlyticsService({required this._firebaseService});
 
   bool _initialized = false;
   bool _globalHandlersBound = false;
@@ -27,7 +26,9 @@ class FirebaseCrashlyticsService {
   Future<void> init({bool collectInDebug = false}) async {
     if (_initialized) return;
 
-    await _firebaseService.init();
+    final ready = await _firebaseService.tryInit();
+    if (!ready) return;
+
     _instance = FirebaseCrashlytics.instance;
 
     final enabled = kReleaseMode || collectInDebug;
@@ -39,6 +40,7 @@ class FirebaseCrashlyticsService {
 
   Future<void> setUserId(String? userId) async {
     await init();
+    if (!_initialized) return;
     try {
       await _crashlytics.setUserIdentifier(userId ?? '');
     } catch (error, stackTrace) {
@@ -52,6 +54,7 @@ class FirebaseCrashlyticsService {
 
   Future<void> setCustomKey(String key, Object value) async {
     await init();
+    if (!_initialized) return;
     try {
       await _crashlytics.setCustomKey(key, value);
     } catch (error, stackTrace) {
@@ -65,6 +68,7 @@ class FirebaseCrashlyticsService {
 
   Future<void> log(String message) async {
     await init();
+    if (!_initialized) return;
     try {
       await _crashlytics.log(message);
     } catch (error, stackTrace) {
@@ -83,6 +87,7 @@ class FirebaseCrashlyticsService {
     bool fatal = false,
   }) async {
     await init();
+    if (!_initialized) return;
     try {
       await _crashlytics.recordError(
         error,

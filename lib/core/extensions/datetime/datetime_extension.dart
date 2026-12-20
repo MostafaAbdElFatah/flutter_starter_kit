@@ -1,5 +1,8 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import '../../di/injection.dart' as di;
 
 String _twoDigits(int n) => n.toString().padLeft(2, '0');

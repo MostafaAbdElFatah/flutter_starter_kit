@@ -9,8 +9,7 @@ import 'firebase_service.dart';
 /// Keeps analytics calls centralized and easy to mock/replace later.
 @lazySingleton
 class FirebaseAnalyticsService {
-  FirebaseAnalyticsService({required FirebaseService firebaseService})
-    : _firebaseService = firebaseService;
+  FirebaseAnalyticsService({required this._firebaseService});
 
   final FirebaseService _firebaseService;
   bool _initialized = false;
@@ -24,14 +23,17 @@ class FirebaseAnalyticsService {
   Future<void> init() async {
     if (_initialized) return;
 
-    await _firebaseService.init();
+    final ready = await _firebaseService.tryInit();
+    if (!ready) return;
+
     _instance = FirebaseAnalytics.instance;
     _initialized = true;
   }
 
   Future<void> setEnabled(bool enabled) async {
-    await init();
     try {
+      await init();
+      if (!_initialized) return;
       await _analytics.setAnalyticsCollectionEnabled(enabled);
     } catch (error, stackTrace) {
       Log.error(
@@ -43,8 +45,9 @@ class FirebaseAnalyticsService {
   }
 
   Future<void> setUserId(String? userId) async {
-    await init();
     try {
+      await init();
+      if (!_initialized) return;
       await _analytics.setUserId(id: userId);
     } catch (error, stackTrace) {
       Log.error(
@@ -56,8 +59,9 @@ class FirebaseAnalyticsService {
   }
 
   Future<void> setUserProperty({required String name, String? value}) async {
-    await init();
     try {
+      await init();
+      if (!_initialized) return;
       await _analytics.setUserProperty(name: name, value: value);
     } catch (error, stackTrace) {
       Log.error(
@@ -72,8 +76,9 @@ class FirebaseAnalyticsService {
     required String name,
     Map<String, Object>? parameters,
   }) async {
-    await init();
     try {
+      await init();
+      if (!_initialized) return;
       await _analytics.logEvent(name: name, parameters: parameters);
     } catch (error, stackTrace) {
       Log.error(
@@ -88,8 +93,9 @@ class FirebaseAnalyticsService {
     required String screenName,
     String? screenClass,
   }) async {
-    await init();
     try {
+      await init();
+      if (!_initialized) return;
       await _analytics.logScreenView(
         screenName: screenName,
         screenClass: screenClass,

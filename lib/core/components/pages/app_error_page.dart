@@ -18,7 +18,7 @@ class AppErrorPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppColors.primary, AppColors.secondary],
+            colors: [context.colors.primary, context.colors.secondary],
             //stops: [0.0, 1.0],
           ),
         ),
@@ -43,11 +43,12 @@ class AppErrorPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 Text(
-                  LocalizationKeys.ohNo,
+                  LocalizationKeys.ohNo.localized(),
                   textAlign: TextAlign.center,
-                  style: AppColors.white
-                      .bold(fontSize: 24)
-                      .copyWith(letterSpacing: 0.5),
+                  style: context.pageTitle.copyWith(
+                    color: context.colors.textOnMedia,
+                    letterSpacing: 0.5,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Container(
@@ -71,12 +72,14 @@ class AppErrorPage extends StatelessWidget {
                         maxLines: 4,
                         exception?.toString() ??
                             details?.exceptionAsString() ??
-                            LocalizationKeys.oopsSomethingWrong,
+                            LocalizationKeys.oopsSomethingWrong.localized(),
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: Colors.white70
-                            .bold(fontSize: 14)
-                            .copyWith(height: 1.5),
+                        style: context.bodySmall.copyWith(
+                          color: AppColorTokens.white.withValues(alpha: 0.7),
+                          fontWeight: AppFontWeights.bold,
+                          height: 1.5,
+                        ),
                       ),
                     ],
                   ),
@@ -89,11 +92,12 @@ class AppErrorPage extends StatelessWidget {
                         child: IconTextElevatedButton(
                           iconSize: 20,
                           group: group,
-                          title: LocalizationKeys.close,
+                          title: LocalizationKeys.close.localized(),
                           icon: Icons.exit_to_app,
                           iconColor: Colors.amber,
-                          titleStyle: AppColors.blackRussian.medium(
-                            fontSize: 14,
+                          titleStyle: context.bodySmall.copyWith(
+                            color: context.colors.textOnMedia,
+                            fontWeight: AppFontWeights.medium,
                           ),
                           backgroundColor: Colors.white.withValues(alpha: 0.1),
                           onPressed: () => context.pop(),
@@ -104,11 +108,14 @@ class AppErrorPage extends StatelessWidget {
                       child: IconTextElevatedButton(
                         iconSize: 20,
                         group: group,
-                        title: LocalizationKeys.technicalSupport,
+                        title: LocalizationKeys.technicalSupport.localized(),
                         icon: Icons.lightbulb_outline_rounded,
                         iconColor: Colors.amber,
                         backgroundColor: Colors.white.withValues(alpha: 0.1),
-                        titleStyle: AppColors.blackRussian.medium(fontSize: 14),
+                        titleStyle: context.bodySmall.copyWith(
+                          color: context.colors.textOnMedia,
+                          fontWeight: AppFontWeights.medium,
+                        ),
                         onPressed: () {},
                       ),
                     ),

@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
@@ -31,6 +30,7 @@ import 'package:flutter/foundation.dart';
 /// ```
 abstract class UseCase<R, T, P> {
   final R _repository;
+
   /// Creates a use case with the given repository.
   UseCase(this._repository);
 
@@ -76,6 +76,7 @@ abstract class UseCase<R, T, P> {
 /// ```
 abstract class AsyncUseCase<R, T, P> {
   final R _repository;
+
   /// Creates a use case with the given repository.
   AsyncUseCase(this._repository);
 

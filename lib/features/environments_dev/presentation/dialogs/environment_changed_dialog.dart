@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../../../../core/assets/localization_keys.dart';
@@ -15,7 +17,7 @@ Future<void> showEnvironmentChangedDialog(
     context: context,
     barrierDismissible: false, // User must acknowledge the change.
     builder: (context) => AlertDialog(
-      title: Text(LocalizationKeys.environmentChanged),
+      title: Text(LocalizationKeys.environmentChanged.localized()),
       content: Text(LocalizationKeys.switchedToEnv(envName)),
       actions: [
         TextButton(
@@ -23,7 +25,7 @@ Future<void> showEnvironmentChangedDialog(
             Navigator.of(context).pop();
             onRestart();
           },
-          child: Text(LocalizationKeys.ok),
+          child: Text(LocalizationKeys.ok.localized()),
         ),
       ],
     ),

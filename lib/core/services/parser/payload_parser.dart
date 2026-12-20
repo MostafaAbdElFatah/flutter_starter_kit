@@ -3,9 +3,15 @@ import 'package:injectable/injectable.dart';
 
 import '../../utils/log.dart';
 
+/// Signature for a pure transform run on some [input] (possibly in an isolate).
 typedef PayloadParserCallback = dynamic Function(dynamic input);
 
+/// Contract for running a parsing callback, optionally on a background isolate.
 abstract class PayloadParser {
+  /// Runs [parser] over [input] and returns the result as `T`.
+  ///
+  /// Set [forceIsolate] to always hop to a background isolate regardless of
+  /// payload size.
   Future<T> parse<T>({
     required dynamic input,
     required PayloadParserCallback parser,
@@ -13,6 +19,11 @@ abstract class PayloadParser {
   });
 }
 
+/// [PayloadParser] that decides whether to parse inline or on an isolate.
+///
+/// Small payloads run on the main isolate to avoid the `compute` hop overhead;
+/// large strings (≥200 KB) or large/deep collections (≥500 items) are offloaded
+/// via [compute]. Any isolate failure falls back to main-isolate parsing.
 @LazySingleton(as: PayloadParser)
 class IsolatePayloadParser implements PayloadParser {
   static const int _largeStringThreshold = 200 * 1024;
@@ -33,15 +44,18 @@ class IsolatePayloadParser implements PayloadParser {
     try {
       final result = await compute(
         IsolatePayloadParser._parseInIsolate,
-        <String, dynamic>{
-          _parserKey: parser,
-          _inputKey: input,
-        },
+        <String, dynamic>{_parserKey: parser, _inputKey: input},
       );
       return result as T;
     } catch (error, stackTrace) {
-      Log.warning('Payload isolate parsing failed, falling back to main isolate.');
-      Log.error('[Payload Parse Fallback]', error: error, stackTrace: stackTrace);
+      Log.warning(
+        'Payload isolate parsing failed, falling back to main isolate.',
+      );
+      Log.error(
+        '[Payload Parse Fallback]',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return parser(input) as T;
     }
   }

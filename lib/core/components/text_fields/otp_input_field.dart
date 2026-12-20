@@ -1,10 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../constants/app_colors.dart';
-import '../../../core/extensions/text_styles/color_text_style_extensions.dart';
-
-
+import '../../core.dart';
 
 /// A custom widget for entering OTP (One-Time Password) codes.
 ///
@@ -57,13 +53,12 @@ class OtpInputField extends StatelessWidget {
     final defaultPinTheme = PinTheme(
       width: 56,
       height: 56,
-      textStyle: const TextStyle(
-        fontSize: 22,
-        color: Color.fromRGBO(30, 60, 87, 1),
+      textStyle: context.sectionTitle.copyWith(
+        color: context.colors.textPrimary,
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.silver),
+        border: Border.all(color: context.colors.borderStrong),
       ),
     );
 
@@ -88,7 +83,7 @@ class OtpInputField extends StatelessWidget {
       defaultPinTheme: defaultPinTheme,
 
       // Set the error text style for validation messages.
-      errorTextStyle: Colors.red.medium(fontSize: 12),
+      errorTextStyle: context.errorText,
 
       // Add spacing between OTP input fields.
       separatorBuilder: (index) => const SizedBox(width: 8),
@@ -117,7 +112,7 @@ class OtpInputField extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 9),
             width: 22,
             height: 1,
-            color: Theme.of(context).primaryColor,
+            color: context.colors.primary,
           ),
         ],
       ),
@@ -126,22 +121,22 @@ class OtpInputField extends StatelessWidget {
       focusedPinTheme: defaultPinTheme.copyWith(
         decoration: defaultPinTheme.decoration!.copyWith(
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Theme.of(context).primaryColor, width: 2),
+          border: Border.all(color: context.colors.primary, width: 2),
         ),
       ),
 
       // Customize the appearance of the input field when the OTP is submitted.
       submittedPinTheme: defaultPinTheme.copyWith(
         decoration: defaultPinTheme.decoration!.copyWith(
-          color: const Color.fromRGBO(243, 246, 249, 0),
+          color: AppColorTokens.transparent,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Colors.green, width: 2),
+          border: Border.all(color: context.colors.success, width: 2),
         ),
       ),
 
       // Customize the appearance of the input field when there is an error.
       errorPinTheme: defaultPinTheme.copyBorderWith(
-        border: Border.all(color: Colors.redAccent, width: 2),
+        border: Border.all(color: context.colors.error, width: 2),
       ),
     );
   }

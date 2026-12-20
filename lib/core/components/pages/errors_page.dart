@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:auto_size_text/auto_size_text.dart';
 
 import '../../core.dart';
@@ -53,9 +54,15 @@ class ErrorStatePage extends StatelessWidget {
     final messageAlign = centerTextsAndActions
         ? TextAlign.center
         : config.messageAlign;
-    final titleStyle = config.titleColor.medium(fontSize: responsive.sp(25));
-    final messageStyle = config.messageColor.medium(
+    final titleStyle = context.pageTitle.copyWith(
+      color: config.titleColor,
+      fontSize: responsive.sp(25),
+      fontWeight: AppFontWeights.medium,
+    );
+    final messageStyle = context.body.copyWith(
+      color: config.messageColor,
       fontSize: responsive.sp(16),
+      fontWeight: AppFontWeights.medium,
     );
     final actionHeight = config.showSearchField
         ? responsive.h(60).clamp(52.0, 76.0).toDouble()
@@ -106,8 +113,10 @@ class ErrorStatePage extends StatelessWidget {
                       height: actionHeight,
                       compactWidth: compactSearchField,
                       centerContent: centerTextsAndActions,
-                      hintStyle: Colors.black45.medium(
+                      hintStyle: context.body.copyWith(
+                        color: AppColorTokens.black54,
                         fontSize: responsive.sp(16),
+                        fontWeight: AppFontWeights.medium,
                       ),
                     )
                   : _ActionButton(
@@ -198,7 +207,10 @@ class _ActionButton extends StatelessWidget {
     final painter = TextPainter(
       text: TextSpan(
         text: config.actionLabel!.localized().toUpperCase(),
-        style: config.actionTextColor!.regular(fontSize: actionFontSize),
+        style: context.body.copyWith(
+          color: config.actionTextColor,
+          fontSize: actionFontSize,
+        ),
       ),
       textDirection: Directionality.of(context),
       maxLines: 1,
@@ -341,7 +353,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.articleNotFoundError,
           title: LocalizationKeys.articleNotFound,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 260,
           titleStart: 100,
           message: LocalizationKeys.articleNotFoundMessage,
@@ -379,7 +391,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.connectionFailedError,
           title: LocalizationKeys.connectionFailed,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 100,
           message: LocalizationKeys.connectionFailedMessage,
@@ -398,7 +410,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.connectionLostError,
           title: LocalizationKeys.noConnection,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 200,
           titleStart: 30,
           message: LocalizationKeys.noConnectionMessage,
@@ -417,7 +429,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.wrongConnectionError,
           title: LocalizationKeys.oops,
-          titleColor: AppColors.white,
+          titleColor: AppColorTokens.white,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.wrongNetwork,
@@ -436,7 +448,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.fileNotFoundError,
           title: LocalizationKeys.noFiles,
-          titleColor: AppColors.white,
+          titleColor: AppColorTokens.white,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.noFilesMessage,
@@ -455,7 +467,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.fileNotFoundError2,
           title: LocalizationKeys.fileNotFound,
-          titleColor: AppColors.white,
+          titleColor: AppColorTokens.white,
           titleBottom: 200,
           titleStart: 30,
           message: LocalizationKeys.fileNotFoundMessage,
@@ -474,7 +486,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.locationError,
           title: LocalizationKeys.locationAccess,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 260,
           titleStart: 120,
           message: LocalizationKeys.locationAccessMessage,
@@ -493,7 +505,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.locationError2,
           title: LocalizationKeys.locationAccess,
-          titleColor: AppColors.white,
+          titleColor: AppColorTokens.white,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.locationAccessMessage,
@@ -512,7 +524,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.noCameraAccessError,
           title: LocalizationKeys.noCameraAccess,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.noCameraAccessMessage,
@@ -531,7 +543,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.noSearchResultError,
           title: LocalizationKeys.noResults,
-          titleColor: AppColors.white,
+          titleColor: AppColorTokens.white,
           titleBottom: 260,
           titleStart: 30,
           message: LocalizationKeys.noResultsMessage,
@@ -545,7 +557,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.paymentFailedError,
           title: LocalizationKeys.paymentFailed,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.paymentFailedMessage,
@@ -564,7 +576,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.routerOfflineError,
           title: LocalizationKeys.routerOffline,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 120,
           message: LocalizationKeys.routerOfflineMessage,
@@ -583,7 +595,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.certainError,
           title: LocalizationKeys.uhOh,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 160,
           message: LocalizationKeys.somethingWentWrong,
@@ -602,7 +614,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.fixingError,
           title: LocalizationKeys.hmmm,
-          titleColor: AppColors.white,
+          titleColor: AppColorTokens.white,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.fixingIssue,
@@ -621,7 +633,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.somethingWentWrongError,
           title: LocalizationKeys.ohNo,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 160,
           message: LocalizationKeys.somethingWentWrong,
@@ -640,7 +652,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.somethingWrongError,
           title: LocalizationKeys.oops,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 160,
           message: LocalizationKeys.somethingWentWrong,
@@ -659,7 +671,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.storageNotEnoughError,
           title: LocalizationKeys.storageNotEnough,
-          titleColor: AppColors.purpleNavy,
+          titleColor: AppColorTokens.indigo600,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.storageNotEnoughMessage,
@@ -678,7 +690,7 @@ extension _ErrorStateTypeX on ErrorStateType {
         return _ErrorStateConfig(
           imagePath: Images.timeError,
           title: LocalizationKeys.somethingNotRight,
-          titleColor: AppColors.black,
+          titleColor: AppColorTokens.black,
           titleBottom: 230,
           titleStart: 30,
           message: LocalizationKeys.somethingNotRightMessage,
@@ -687,7 +699,7 @@ extension _ErrorStateTypeX on ErrorStateType {
           messageEnd: 30,
           messageAlign: TextAlign.start,
           actionLabel: LocalizationKeys.retry,
-          actionColor: AppColors.pastelIndigo,
+          actionColor: AppColorTokens.indigo400,
           actionTextColor: Colors.white,
           actionBottom: 100,
           actionStart: 30,

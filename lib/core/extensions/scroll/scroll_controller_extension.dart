@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+/// Scroll helpers used to drive infinite-scroll pagination.
 extension ScrollControllerX on ScrollController {
   /// Returns true when the scroll position has passed [thresholdFactor]
   /// of the max scroll extent.

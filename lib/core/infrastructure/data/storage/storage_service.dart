@@ -33,8 +33,10 @@ abstract class MemoryCacheService extends StorageService {
 typedef StorageCallback<T> = T Function(Map<String, dynamic> json);
 
 /// A typedef for a callback function that converts iterable elements into a specified type [T].
-typedef StorageIterableCallback<T> =
-    T Function(Iterable elements, {bool growable});
+typedef StorageIterableCallback<T> = T Function(
+  Iterable elements, {
+  bool growable,
+});
 
 /// Abstract class for general local storage functionality.
 ///

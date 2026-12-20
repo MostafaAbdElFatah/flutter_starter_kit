@@ -1,6 +1,9 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/di/injection.dart' as injection;
 import '../../../../core/assets/localization_keys.dart';
 import '../../../../core/router/app_router.dart';
@@ -49,14 +52,15 @@ class _DeveloperLoginDialogState extends State<DeveloperLoginDialog> {
       final devUsername = _usernameController.text.trim();
       final devPassword = _passwordController.text.trim();
 
-      if (EnvironmentCubit.of(
-        context,
-      ).loginAsDeveloper(username: devUsername, password: devPassword)) {
+      if (EnvironmentCubit.of(context)
+          .loginAsDeveloper(username: devUsername, password: devPassword)) {
         Navigator.of(context).pop();
         widget.onLoginResult(true);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(LocalizationKeys.invalidCredentials)),
+          SnackBar(
+            content: Text(LocalizationKeys.invalidCredentials.localized()),
+          ),
         );
       }
     }
@@ -65,7 +69,7 @@ class _DeveloperLoginDialogState extends State<DeveloperLoginDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(LocalizationKeys.developerLogin),
+      title: Text(LocalizationKeys.developerLogin.localized()),
       content: Form(
         key: _formKey,
         child: Column(
@@ -73,15 +77,17 @@ class _DeveloperLoginDialogState extends State<DeveloperLoginDialog> {
           children: [
             TextFormField(
               controller: _usernameController,
-              decoration: InputDecoration(labelText: LocalizationKeys.username),
+              decoration: InputDecoration(
+                labelText: LocalizationKeys.username.localized(),
+              ),
               validator: (value) =>
-                  value!.isEmpty ? LocalizationKeys.required : null,
+                  value!.isEmpty ? LocalizationKeys.required.localized() : null,
             ),
             const SizedBox(height: 10),
             TextFormField(
               controller: _passwordController,
               decoration: InputDecoration(
-                labelText: LocalizationKeys.password,
+                labelText: LocalizationKeys.password.localized(),
                 suffixIcon: IconButton(
                   icon: Icon(
                     _isObscure ? Icons.visibility : Icons.visibility_off,
@@ -91,7 +97,7 @@ class _DeveloperLoginDialogState extends State<DeveloperLoginDialog> {
               ),
               obscureText: _isObscure,
               validator: (value) =>
-                  value!.isEmpty ? LocalizationKeys.required : null,
+                  value!.isEmpty ? LocalizationKeys.required.localized() : null,
             ),
           ],
         ),
@@ -99,9 +105,12 @@ class _DeveloperLoginDialogState extends State<DeveloperLoginDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(LocalizationKeys.cancel),
+          child: Text(LocalizationKeys.cancel.localized()),
         ),
-        ElevatedButton(onPressed: _login, child: Text(LocalizationKeys.login)),
+        ElevatedButton(
+          onPressed: _login,
+          child: Text(LocalizationKeys.login.localized()),
+        ),
       ],
     );
   }

@@ -65,9 +65,7 @@ class EnvironmentLocalDataSourceImpl implements EnvironmentLocalDataSource {
   ///
   /// Requires a [StorageService] for general data storage and a
   /// [SecureStorageService] for handling sensitive data like auth tokens.
-  EnvironmentLocalDataSourceImpl({
-    required EnvironmentConfigService environmentConfigService,
-  }) : _environmentConfigService = environmentConfigService;
+  EnvironmentLocalDataSourceImpl({required this._environmentConfigService});
 
   /// Retrieves the API configuration for the currently selected environment.
   ///
@@ -82,7 +80,7 @@ class EnvironmentLocalDataSourceImpl implements EnvironmentLocalDataSource {
   /// If no environment is explicitly set, it should return a default, typically [Environment.dev].
 
   @override
-  get currentEnvironment  => _environmentConfigService.currentEnvironment;
+  get currentEnvironment => _environmentConfigService.currentEnvironment;
 
   /// Retrieves the developer authentication credentials for a given [Environment].
   ///
@@ -92,7 +90,8 @@ class EnvironmentLocalDataSourceImpl implements EnvironmentLocalDataSource {
   /// ### Parameters:
   /// - [env]: The environment for which to get the auth config.
   @override
-  AuthConfig getAuthConfigForEnvironment(env) => _environmentConfigService.getAuthConfigForEnvironment(env);
+  AuthConfig getAuthConfigForEnvironment(env) =>
+      _environmentConfigService.getAuthConfigForEnvironment(env);
 
   /// Retrieves the static API configuration (API key and default URL) for a given [Environment].
   ///
@@ -101,7 +100,8 @@ class EnvironmentLocalDataSourceImpl implements EnvironmentLocalDataSource {
   /// ### Parameters:
   /// - [env]: The environment for which to get the API config.
   @override
-  APIConfig getConfigForEnvironment(env) => _environmentConfigService.getConfigForEnvironment(env);
+  APIConfig getConfigForEnvironment(env) =>
+      _environmentConfigService.getConfigForEnvironment(env);
 
   /// Updates and persists the application's configuration.
   ///

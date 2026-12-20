@@ -1,8 +1,8 @@
-import 'dart:io';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sensors_plus/sensors_plus.dart';
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
+
+import 'package:sensors_plus/sensors_plus.dart';
 
 import '../../../../core/core.dart';
 import '../../../../core/di/injection.dart' as injection;
@@ -51,7 +51,7 @@ class _SettingsPageState extends State<SettingsPageContent> {
   @override
   void initState() {
     super.initState();
-    if(Platform.isAndroid || Platform.isIOS) {
+    if (Platform.isAndroid || Platform.isIOS) {
       _startListeningToAccelerometer();
     }
   }
@@ -108,7 +108,9 @@ class _SettingsPageState extends State<SettingsPageContent> {
         _showHiddenMenu = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(LocalizationKeys.developerModeEnabled)),
+        SnackBar(
+          content: Text(LocalizationKeys.developerModeEnabled.localized()),
+        ),
       );
     }
   }
@@ -117,9 +119,8 @@ class _SettingsPageState extends State<SettingsPageContent> {
     if (state is AuthUnauthenticated) {
       context.go('/');
     } else if (state is AuthError) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(state.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(state.message)));
     }
   }
 
@@ -128,7 +129,7 @@ class _SettingsPageState extends State<SettingsPageContent> {
     return BlocListener<AuthCubit, AuthState>(
       listener: _authStateListener,
       child: Scaffold(
-        appBar: AppBar(title: Text(LocalizationKeys.settings)),
+        appBar: AppBar(title: Text(LocalizationKeys.settings.localized())),
         body: GestureDetector(
           onTap: _onDeviceTapped, // Detect taps on the background
           behavior: HitTestBehavior.translucent,
@@ -136,26 +137,26 @@ class _SettingsPageState extends State<SettingsPageContent> {
             children: [
               SettingsTile(
                 icon: Icons.language,
-                title: LocalizationKeys.changeLanguage,
+                title: LocalizationKeys.changeLanguage.localized(),
                 onTap: context.toggleLanguage,
               ),
               SettingsTile(
                 icon: Icons.logout,
-                title: LocalizationKeys.logout,
+                title: LocalizationKeys.logout.localized(),
                 onTap: () => _logoutBtnTapped(context),
               ),
               SettingsTile(
                 icon: Icons.delete_forever,
-                title: LocalizationKeys.deleteAccount,
-                iconColor: Colors.red,
-                textColor: Colors.red,
+                title: LocalizationKeys.deleteAccount.localized(),
+                iconColor: context.colors.error,
+                textColor: context.colors.error,
                 onTap: () => _deleteAccountBtnTapped(context),
               ),
               if (_showHiddenMenu) ...[
                 const Divider(),
                 SettingsTile(
                   icon: Icons.developer_mode,
-                  title: LocalizationKeys.environmentConfig,
+                  title: LocalizationKeys.environmentConfig.localized(),
                   onTap: () => DeveloperLoginDialog.show(context),
                 ),
               ],
@@ -166,21 +167,19 @@ class _SettingsPageState extends State<SettingsPageContent> {
     );
   }
 
-
-
   void _logoutBtnTapped(BuildContext context) {
     context.openAdaptiveDialog(
       AdaptiveDialogOptions(
         imageType: AlertType.critical,
-        confirmBackground: AppColors.red,
-        cancelLabel: LocalizationKeys.cancel,
-        confirmLabel: LocalizationKeys.logout,
-        title: LocalizationKeys.logout,
-        message: 'LocalizationKeys.logoutWarning',
-        cancelBackground: Theme.of(context).primaryColor,
+        confirmBackground: context.colors.error,
+        cancelLabel: LocalizationKeys.cancel.localized(),
+        confirmLabel: LocalizationKeys.logout.localized(),
+        title: LocalizationKeys.logout.localized(),
+        message: LocalizationKeys.logoutWarning.localized(),
+        cancelBackground: context.colors.primary,
         onConfirmPressed: () {
           context.pop();
-          AuthCubit.of(context).deleteAccount();
+          AuthCubit.of(context).logout();
         },
       ),
     );
@@ -190,12 +189,12 @@ class _SettingsPageState extends State<SettingsPageContent> {
     context.openAdaptiveDialog(
       AdaptiveDialogOptions(
         imageType: AlertType.critical,
-        confirmBackground: AppColors.red,
-        cancelLabel: LocalizationKeys.cancel,
-        confirmLabel: LocalizationKeys.delete,
-        title: LocalizationKeys.deleteAccount,
-        message: LocalizationKeys.deleteAccountWarning,
-        cancelBackground: Theme.of(context).primaryColor,
+        confirmBackground: context.colors.error,
+        cancelLabel: LocalizationKeys.cancel.localized(),
+        confirmLabel: LocalizationKeys.delete.localized(),
+        title: LocalizationKeys.deleteAccount.localized(),
+        message: LocalizationKeys.deleteAccountWarning.localized(),
+        cancelBackground: context.colors.primary,
         onConfirmPressed: () {
           context.pop();
           AuthCubit.of(context).deleteAccount();

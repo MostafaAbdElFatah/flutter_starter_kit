@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// A customizable container with a stadium-shaped border.
@@ -134,7 +136,8 @@ class StadiumContainer extends StatelessWidget {
           side: borderColor != null
               ? BorderSide(
                   color: borderColor!, // Uses the provided border color.
-                  width: borderWidth ??
+                  width:
+                      borderWidth ??
                       1, // Defaults to 1 if borderWidth is not specified.
                 )
               : BorderSide.none, // No border if borderColor is null.

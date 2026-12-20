@@ -9,8 +9,8 @@ import '../repository/environment_repository.dart';
 /// This class encapsulates the business logic for fetching the current [AppConfig],
 /// providing a clean and testable interface for the presentation layer.
 @lazySingleton
-final class GetCurrentEnvironmentUseCase extends UseCase<EnvironmentRepository, Environment, NoParams>{
-
+final class GetCurrentEnvironmentUseCase
+    extends UseCase<EnvironmentRepository, Environment, NoParams> {
   /// Creates an instance of [GetCurrentEnvironmentUseCase].
   ///
   /// Requires an [EnvironmentRepository] to be injected.

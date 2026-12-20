@@ -1,6 +1,5 @@
 import '../../core.dart';
 
-
 /// A customizable button widget that displays an SVG icon.
 ///
 /// The [SvgIconButton] widget allows you to create a tappable button
@@ -20,7 +19,6 @@ import '../../core.dart';
 /// )
 /// ```
 class SvgIconButton extends StatelessWidget {
-
   // ================================
   //        Widget Parameters
   // ================================
@@ -37,7 +35,6 @@ class SvgIconButton extends StatelessWidget {
   ///
   /// If not specified, the icon uses the default color defined in the SVG asset.
   final Color? color;
-
 
   /// The border radius of the button.
   ///
@@ -59,11 +56,9 @@ class SvgIconButton extends StatelessWidget {
   /// Defaults to `EdgeInsets.all(8.0)` if not specified.
   final EdgeInsetsGeometry padding;
 
-
   // ================================
   //        Constructor
   // ================================
-
 
   /// Creates an [SvgIconButton].
   ///
@@ -89,7 +84,8 @@ class SvgIconButton extends StatelessWidget {
     final bool isEnabled = onTap != null;
 
     // Define the border radius, prioritizing customShape if provided.
-    final ShapeBorder shape = customShape ??
+    final ShapeBorder shape =
+        customShape ??
         RoundedRectangleBorder(
           borderRadius: borderRadius ?? BorderRadius.circular(8.0),
         );
@@ -108,4 +104,3 @@ class SvgIconButton extends StatelessWidget {
     );
   }
 }
-

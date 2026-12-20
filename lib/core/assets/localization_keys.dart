@@ -227,7 +227,7 @@ abstract class LocalizationKeys {
   static const String invalidCredentials = 'invalidCredentials';
   static const String environmentChanged = 'environmentChanged';
   static String switchedToEnv(String envName) =>
-      'switchedToEnv'.localized( args: [envName]);
+      'switchedToEnv'.localized(args: [envName]);
 
   // ===========================================================================
   // Home
@@ -248,6 +248,7 @@ abstract class LocalizationKeys {
   // ===========================================================================
 
   static const String logout = 'logout';
+  static const String logoutWarning = 'logoutWarning';
   static const String deleteAccount = 'deleteAccount';
   static const String deleteAccountWarning = 'deleteAccountWarning';
   static const String accountDeletedSuccessfully = 'accountDeletedSuccessfully';
@@ -317,6 +318,7 @@ abstract class LocalizationKeys {
   /// Example of using arguments with a date.
   /// Expects a translation string like: "INFO: the date today is {currentDate}."
   /// Example Output: INFO: the date today is 2020-11-27T16:40:42.657.
-  static String dateLogging() =>
-      'dateLogging'.localized(namedArgs: {'currentDate': DateTime.now().toIso8601String()});
+  static String dateLogging() => 'dateLogging'.localized(
+    namedArgs: {'currentDate': DateTime.now().toIso8601String()},
+  );
 }

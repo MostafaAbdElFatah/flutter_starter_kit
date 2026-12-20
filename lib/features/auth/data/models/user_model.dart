@@ -33,7 +33,8 @@ class UserModel {
   /// This factory is used to deserialize the response from an API call.
   factory UserModel.fromJson(Map<String, dynamic> json) {
     final profile = json.getMap("profile");
-    final avatar = json.getStringOrNull('avatar') ??
+    final avatar =
+        json.getStringOrNull('avatar') ??
         profile?.getStringOrNull('avatar_url');
 
     return UserModel(

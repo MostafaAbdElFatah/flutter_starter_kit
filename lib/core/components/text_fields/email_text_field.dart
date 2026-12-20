@@ -95,7 +95,7 @@ class EmailTextField extends StatelessWidget {
       suffixIcon: suffixIcon,
       suffixSVGIcon: suffixSVGIcon,
       //prefixSVGIcon: SvgIcons.email,
-      hintText: LocalizationKeys.email,
+      hintText: LocalizationKeys.email.localized(),
       textInputAction: textInputAction,
       keyboardType: TextInputType.emailAddress,
       autofillHints: const [
@@ -108,9 +108,9 @@ class EmailTextField extends StatelessWidget {
     );
   }
 
-// ================================
-//     Private Helper Methods
-// ================================
+  // ================================
+  //     Private Helper Methods
+  // ================================
 
-// Add any private helper methods here if needed in the future.
+  // Add any private helper methods here if needed in the future.
 }

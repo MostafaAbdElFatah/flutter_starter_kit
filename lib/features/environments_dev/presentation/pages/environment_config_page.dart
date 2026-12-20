@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -42,7 +44,6 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
       Duration(milliseconds: 100),
       EnvironmentCubit.of(context).init,
     );
-    ;
   }
 
   @override
@@ -56,13 +57,14 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
     _formKey.currentState!.save();
 
     // Save environment (this also clears custom base URL in ConfigService)
-    await EnvironmentCubit.of(
-      context,
-    ).updateConfiguration(baseUrl: _baseUrlController.text.trim());
+    await EnvironmentCubit.of(context)
+        .updateConfiguration(baseUrl: _baseUrlController.text.trim());
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(LocalizationKeys.configurationSaved)),
+        SnackBar(
+          content: Text(LocalizationKeys.configurationSaved.localized()),
+        ),
       );
     }
   }
@@ -71,7 +73,7 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(LocalizationKeys.environmentConfig),
+        title: Text(LocalizationKeys.environmentConfig.localized()),
         actions: [
           ValueListenableBuilder<Environment>(
             valueListenable: _environmentNotifier,
@@ -79,9 +81,8 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
               return EnvironmentSwitcher(
                 currentEnvironment: value,
                 onEnvironmentSelected: (environment) {
-                  EnvironmentCubit.of(
-                    context,
-                  ).switchEnvironmentConfiguration(environment);
+                  EnvironmentCubit.of(context)
+                      .switchEnvironmentConfiguration(environment);
 
                   // Show dialog to restart
                   if (context.mounted) {
@@ -120,16 +121,16 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
                 children: [
                   const SizedBox(height: 16),
                   Text(
-                    LocalizationKeys.baseUrlConfiguration,
+                    LocalizationKeys.baseUrlConfiguration.localized(),
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   BaseUrlTypeSegmentedButton(
                     key: GlobalKey(),
                     selectedBaseUrlType: state.config.baseUrlConfig.type,
-                    onSelectionChanged: (newSelection) => EnvironmentCubit.of(
-                      context,
-                    ).onBaseUrlTypeChanged(newSelection.first),
+                    onSelectionChanged: (newSelection) =>
+                        EnvironmentCubit.of(context)
+                            .onBaseUrlTypeChanged(newSelection.first),
                   ),
                   const SizedBox(height: 24),
                   TextFormField(
@@ -137,18 +138,19 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
                     controller: _baseUrlController,
                     enabled: state.config.baseUrlConfig.isCustom,
                     decoration: InputDecoration(
-                      labelText: LocalizationKeys.baseUrl,
+                      labelText: LocalizationKeys.baseUrl.localized(),
                       border: OutlineInputBorder(),
                     ),
-                    validator: UrlValidator.validateUrl,
+                    validator: (value) =>
+                        UrlValidator.validateUrl(value)?.localized(),
                   ),
                   const SizedBox(height: 16),
                   EnvironmentDropdownButtonFormField(
                     key: GlobalKey(),
                     initialValue: state.config.environment,
-                    onChanged: (environment) => EnvironmentCubit.of(
-                      context,
-                    ).switchEnvironmentConfiguration(environment),
+                    onChanged: (environment) =>
+                        EnvironmentCubit.of(context)
+                            .switchEnvironmentConfiguration(environment),
                   ),
                   const SizedBox(height: 60),
                   ElevatedButton(
@@ -156,7 +158,7 @@ class _EnvironmentConfigPageState extends State<_EnvironmentConfigPage> {
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 50),
                     ),
-                    child: Text(LocalizationKeys.saveAndRestart),
+                    child: Text(LocalizationKeys.saveAndRestart.localized()),
                   ),
                 ],
               ),

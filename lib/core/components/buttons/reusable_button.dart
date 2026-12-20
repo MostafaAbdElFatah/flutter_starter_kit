@@ -15,7 +15,7 @@ class ReusableButton extends StatelessWidget {
   });
 
   final String label;
-  final Function onPressed;
+  final VoidCallback onPressed;
   final Color buttonColor;
   final Color childTextColor;
   final double fontSize;
@@ -28,7 +28,7 @@ class ReusableButton extends StatelessWidget {
     final resolvedWidth = width == null ? maxWidth : min(width!, maxWidth);
 
     return InkWell(
-      onTap: onPressed as VoidCallback,
+      onTap: onPressed,
       child: Container(
         height: height,
         width: resolvedWidth,
@@ -39,7 +39,10 @@ class ReusableButton extends StatelessWidget {
         child: Center(
           child: Text(
             label.toUpperCase(),
-            style: childTextColor.regular(fontSize: fontSize),
+            style: context.body.copyWith(
+              color: childTextColor,
+              fontSize: fontSize,
+            ),
           ),
         ),
       ),

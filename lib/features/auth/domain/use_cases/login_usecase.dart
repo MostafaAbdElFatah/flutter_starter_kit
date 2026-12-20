@@ -25,5 +25,6 @@ class LoginUseCase
   /// Returns a [Future] that completes with either an [Exception] if the
   /// operation fails, or a [User] object if the login is successful.
   @override
-  Future<User> call(LoginCredentials credentials) => repository.login(credentials);
+  Future<User> call(LoginCredentials credentials) =>
+      repository.login(credentials);
 }

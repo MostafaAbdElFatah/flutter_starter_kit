@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../../../../core/assets/localization_keys.dart';
@@ -17,7 +19,7 @@ class EnvironmentDropdownButtonFormField extends StatelessWidget {
     return DropdownButtonFormField<Environment>(
       initialValue: initialValue,
       decoration: InputDecoration(
-        labelText: LocalizationKeys.environment,
+        labelText: LocalizationKeys.environment.localized(),
         border: OutlineInputBorder(),
       ),
       items: Environment.values.map((env) {

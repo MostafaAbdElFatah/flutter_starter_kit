@@ -1,20 +1,21 @@
 import '../../common/dialog_guard.dart';
-import '../../di/injection.dart' as di;
 import '../../core.dart';
+import '../../di/injection.dart' as di;
 
-/// Extension methods for [BuildContext] to streamline navigation and design-system dialogs.
+/// Extension methods on [BuildContext] for modal dialogs and bottom sheets.
+///
+/// Routes modal presentations through [DialogGuard] and applies design-system
+/// defaults consistently across screens.
+///
+/// Example usage:
+/// ```dart
+/// await context.openFailureDialog(state.errorMessage);
+/// ```
 extension BuildContextx on BuildContext {
-  /// Closes the current screen or dialog and removes it from the navigation stack.
+  /// Displays a modal dialog styled for failure or error states.
   ///
-  /// Optionally accepts a [result] to pass back to the previous route.
-  // void pop<T extends Object?>([T? result]) => Navigator.of(this).pop(result);
-
-  /// Displays a modal dialog specifically styled for failure or error states.
-  ///
-  /// This convenience method wraps [openAdaptiveDialog] with a pre-configured
-  /// [AlertType.failure] icon and a default cancel label.
-  ///
-  /// Returns a [Future] that completes when the user acknowledges the error.
+  /// Wraps [openAdaptiveDialog] with [AlertType.failure] and a localized
+  /// cancel label.
   Future<T?> openFailureDialog<T>(
     String message, {
     OpenMode mode = OpenMode.drops,
@@ -22,18 +23,12 @@ extension BuildContextx on BuildContext {
     AdaptiveDialogOptions(
       message: message,
       imageType: AlertType.failure,
-      confirmLabel: LocalizationKeys.cancel,
+      confirmLabel: LocalizationKeys.cancel.tr(),
     ),
     mode: mode,
   );
 
-  /// Displays a customized modal dialog using the app's design system.
-  ///
-  /// This serves as the primary internal wrapper for [showDialog], ensuring
-  /// the correct [BuildContext] is utilized.
-  ///
-  /// Returns a [Future] that completes when the dialog is dismissed,
-  /// potentially carrying a return value of type [T].
+  /// Displays a custom modal dialog coordinated through [DialogGuard].
   Future<T?> openDialog<T>({
     required Widget child,
     bool barrierDismissible = true,
@@ -57,22 +52,12 @@ extension BuildContextx on BuildContext {
     },
   );
 
-  /// Displays a modal bottom sheet using the app's design conventions.
-  ///
-  /// This is a thin wrapper around [showModalBottomSheet] with:
-  /// - Default rounded top corners
-  /// - Transparent background
-  /// - Configurable dismissal and scroll behavior
-  ///
-  /// Prefer using this method instead of calling [showModalBottomSheet]
-  /// directly to maintain UI consistency across YourSaudiGuide.
-  ///
-  /// Returns a [Future] that completes when the sheet is dismissed,
-  /// optionally returning a value of type [T].
+  /// Displays a modal bottom sheet using design-system surface defaults.
   Future<T?> openModalBottomSheet<T>({
     bool isDismissible = true,
     bool isScrollControlled = false,
     bool useRootNavigator = false,
+    Color? backgroundColor,
     ShapeBorder? shape = const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
         topRight: Radius.circular(20),
@@ -86,7 +71,7 @@ extension BuildContextx on BuildContext {
     isDismissible: isDismissible,
     useRootNavigator: useRootNavigator,
     isScrollControlled: isScrollControlled,
-    backgroundColor: Colors.transparent,
+    backgroundColor: backgroundColor ?? colors.surface,
     builder: (_) => child,
   );
 }

@@ -51,5 +51,4 @@ final class EnvData {
     devUser: EnvDev.envUser, // Assuming dev user is same for prod
     devPass: EnvDev.envPass,
   );
-
 }

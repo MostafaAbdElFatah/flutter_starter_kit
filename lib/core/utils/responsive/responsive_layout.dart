@@ -27,7 +27,7 @@ class ResponsiveScope extends InheritedWidget {
     if (scope == null) {
       throw FlutterError(
         'ResponsiveScope not found.\n'
-            'Wrap your app with ResponsiveScope.',
+        'Wrap your app with ResponsiveScope.',
       );
     }
     _current = scope.layout;
@@ -60,18 +60,16 @@ class ResponsiveLayout {
     required this.screenSize,
     required this.baseSize,
     required this.device,
-    required double widthScale,
-    required double heightScale,
-    required double textScale,
-  })  : _widthScale = widthScale,
-        _heightScale = heightScale,
-        _textScale = textScale;
+    required this._widthScale,
+    required this._heightScale,
+    required this._textScale,
+  });
 
   // Factory constructor
   factory ResponsiveLayout(
-      BuildContext context, {
-        Size baseSize = _defaultBaseSize,
-      }) {
+    BuildContext context, {
+    Size baseSize = _defaultBaseSize,
+  }) {
     final screen = MediaQuery.sizeOf(context);
     final device = Device.fromWidth(screen.shortestSide);
 
@@ -96,7 +94,6 @@ class ResponsiveLayout {
   double w(double v) => v * _widthScale;
   double h(double v) => v * _heightScale;
   double sp(double v) => v * _textScale;
-
 
   /// Scales a font size value
   int pageLimit(int value) => isTablet ? (value * 1.5).round() : value;
@@ -195,6 +192,9 @@ extension ResponsiveLayoutExtension on BuildContext {
   bool get isMobile => responsive.isMobile;
   bool get isTablet => responsive.isTablet;
   bool get isDesktop => responsive.isDesktop;
+  bool get isPortrait => MediaQuery.orientationOf(this) == Orientation.portrait;
+  bool get isLandscape =>
+      MediaQuery.orientationOf(this) == Orientation.landscape;
 }
 
 extension ResponsiveNum on num {

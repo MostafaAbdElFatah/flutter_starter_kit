@@ -1,5 +1,50 @@
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
+
+import 'api_cache_config.dart';
+
 /// Enum representing HTTP methods.
 enum HttpMethod { get, post, put, delete, patch, head, options }
+
+/// How long an endpoint's response stays fresh in the client-side cache.
+///
+/// Only affects GET requests — POST, PUT, PATCH and DELETE are never cached.
+/// Pick the tier from how fast the data actually changes, not from how often
+/// the screen asks for it: a shorter TTL costs a round trip, a longer one shows
+/// the user data that has already moved on.
+enum EndpointCache {
+  /// 15s — live status: availability, "open now", counters, queue length.
+  live(Duration(seconds: 15)),
+
+  /// 30s — fast-moving data that still tolerates a short delay.
+  volatile(Duration(seconds: 30)),
+
+  /// 1min — the global default: standard lists and feeds.
+  defaultTtl(kDefaultCacheTtl),
+
+  /// 5min — slow-moving lists: ads, banners, curated feeds.
+  feed(Duration(minutes: 5)),
+
+  /// 15min — catalog data: places, products, detail pages.
+  catalog(Duration(minutes: 15)),
+
+  /// 30min — per-user data that rarely changes mid-session: profile, settings.
+  profile(Duration(minutes: 30)),
+
+  /// 6h — static configuration: enums, categories, cities, countries.
+  staticData(Duration(hours: 6)),
+
+  /// Never cached. Always reaches the server (payments, personalised lists).
+  noCache(null);
+
+  const EndpointCache(this.ttl);
+
+  /// How long a response for this tier stays fresh, or `null` to skip caching.
+  final Duration? ttl;
+
+  /// The cache options to attach to a request using this tier.
+  CacheOptions get options =>
+      this == EndpointCache.noCache ? noCacheOptions : defaultCacheOptions;
+}
 
 /// Extension to get the raw string value for an [HttpMethod].
 extension HttpMethodExtension on HttpMethod {
@@ -49,6 +94,9 @@ class APIEndpoint {
   /// The query parameters to be appended to the URL.
   final Map<String, dynamic>? queryParameters;
 
+  /// Client-side cache behaviour for this endpoint. Defaults to the short TTL.
+  final EndpointCache cache;
+
   /// Creates a composite endpoint with a relative [endpoint] path.
   ///
   /// The [endpoint] will be combined with a scaffold URL by the HTTP client.
@@ -60,18 +108,19 @@ class APIEndpoint {
     this.queryParameters,
     this.headers,
     this.body,
+    this.cache = EndpointCache.defaultTtl,
   }) : fullUrl = null,
        _endpoint = '/api/$apiVersion$endpoint';
 
   /// Creates a custom API endpoint without automatic versioning
   const APIEndpoint.custom({
-    required String endpoint,
+    required String this._endpoint,
     required this.method,
     this.queryParameters,
     this.headers,
     this.body,
-  }) : fullUrl = null,
-       _endpoint = endpoint;
+    this.cache = EndpointCache.defaultTtl,
+  }) : fullUrl = null;
 
   /// Creates an endpoint with a full, absolute URL.
   ///
@@ -82,6 +131,7 @@ class APIEndpoint {
     this.queryParameters,
     this.headers,
     this.body,
+    this.cache = EndpointCache.defaultTtl,
   }) : _endpoint = null;
 
   /// Returns `true` if this endpoint uses a full, absolute URL.

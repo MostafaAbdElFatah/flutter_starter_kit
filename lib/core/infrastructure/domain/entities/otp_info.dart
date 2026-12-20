@@ -1,3 +1,7 @@
+// Placeholder for a future `OTPInfo` domain entity (login/register OTP flow).
+// Currently unused — the implementation below is kept commented out until the
+// OTP feature needs it.
+//
 // class OTPInfo {
 //   final OTPType type;
 //   final String phone;

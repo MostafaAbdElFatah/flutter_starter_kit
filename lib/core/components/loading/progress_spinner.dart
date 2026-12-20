@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// A customizable progress spinner widget.
@@ -57,7 +59,8 @@ class ProgressSpinner extends StatelessWidget {
       height: size, // Set the height of the spinner
       child: CircularProgressIndicator(
         strokeWidth: strokeWidth, // Set the stroke width of the spinner
-        color: color ??
+        color:
+            color ??
             theme.primaryColor, // Set the color, defaulting to primary color
       ),
     );

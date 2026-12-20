@@ -120,8 +120,12 @@ class StadiumTextContainer extends StatelessWidget {
         maxLines: maxLines, // Limits the number of lines.
         overflow: TextOverflow.ellipsis, // Adds ellipsis if the text overflows.
         // Applies text styling.
-        style: textStyle ??
-            AppColors.white.medium(fontSize: 14).copyWith(color: textColor),
+        style:
+            textStyle ??
+            context.bodySmall.copyWith(
+              fontWeight: AppFontWeights.medium,
+              color: textColor ?? context.colors.onPrimary,
+            ),
       ),
     );
   }

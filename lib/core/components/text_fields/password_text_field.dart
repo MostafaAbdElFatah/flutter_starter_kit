@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
-
-import '../../constants/app_colors.dart';
+import '../../core.dart';
 import '../../utils/validators/password_validator.dart';
-import 'custom_text_field.dart';
 
 /// A specialized text field widget tailored for password input.
 ///
@@ -181,8 +178,8 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
         icon: Icon(
           _isPasswordHidden ? Icons.visibility_off : Icons.visibility,
           color: _isFocused
-              ? Theme.of(context).primaryColor
-              : AppColors.whiteSmoke, // Change color based on focus
+              ? context.colors.primary
+              : context.colors.textDisabled, // Change color based on focus
         ),
         onPressed: _togglePasswordVisibility,
       ),

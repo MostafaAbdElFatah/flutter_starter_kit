@@ -31,7 +31,8 @@ class CachedImage extends StatelessWidget {
       },
       imageBuilder: (context, imageProvider) => Container(
         decoration: BoxDecoration(
-          borderRadius: borderRadius ??
+          borderRadius:
+              borderRadius ??
               (radius == 0
                   ? BorderRadius.zero
                   : BorderRadius.circular(radius ?? 10.w)),

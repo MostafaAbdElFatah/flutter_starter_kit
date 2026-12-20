@@ -14,9 +14,7 @@ import '../../domain/repository/notification_repository.dart';
 class NotificationRepositoryImpl implements NotificationRepository {
   final LocalNotificationService _service;
 
-  NotificationRepositoryImpl({
-    required LocalNotificationService service,
-  }) : _service = service;
+  NotificationRepositoryImpl({required this._service});
 
   @override
   Future<void> showNotification(NotificationEntity notification) async {

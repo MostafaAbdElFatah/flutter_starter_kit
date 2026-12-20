@@ -1,5 +1,3 @@
-
-
 import '../../core.dart';
 
 /// A customizable search field widget with optional styling and functionality.
@@ -112,7 +110,9 @@ class _SearchBarViewState extends State<SearchBarView> {
       textInputAction: widget.textInputAction ?? TextInputAction.search,
 
       // Assign the text style to the input text.
-      style: widget.textStyle ?? AppColors.blackRussian.regular(fontSize: 16),
+      style:
+          widget.textStyle ??
+          context.body.copyWith(color: context.colors.textPrimary),
 
       // Assign the onChanged callback.
       onChanged: (value) {
@@ -135,10 +135,7 @@ class _SearchBarViewState extends State<SearchBarView> {
         suffixIcon: _isHiddenClear
             ? null
             : IconButton(
-                icon: Icon(
-                  Icons.close,
-                  size: 20,
-                ),
+                icon: Icon(Icons.close, size: 20),
                 padding: const EdgeInsets.all(15),
                 onPressed: () {
                   widget.controller?.text = '';
@@ -151,7 +148,10 @@ class _SearchBarViewState extends State<SearchBarView> {
         hintText: widget.hintText,
 
         // The text style applied to the hint text.
-        hintStyle: AppColors.spunPearl.bold(fontSize: 14),
+        hintStyle: context.bodySmall.copyWith(
+          color: context.colors.textDisabled,
+          fontWeight: AppFontWeights.bold,
+        ),
 
         // Hides the character counter by replacing it with an empty widget.
         counter: const SizedBox.shrink(),
@@ -163,25 +163,25 @@ class _SearchBarViewState extends State<SearchBarView> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 20.0),
 
         // Sets the fill color of the text field.
-        fillColor: widget.fillColor ?? AppColors.solitude,
+        fillColor: widget.fillColor ?? context.colors.surfaceVariant,
 
         // Styles the error text.
-        errorStyle: AppColors.fireEngineRed.medium(fontSize: 12),
+        errorStyle: context.errorText,
 
         // Configures the border when an error occurs.
-        errorBorder: _buildBorder(color: AppColors.fireEngineRed),
+        errorBorder: _buildBorder(color: context.colors.error),
 
         // Configures the border when the text field is focused.
-        focusedBorder: _buildBorder(color: AppColors.solitude),
+        focusedBorder: _buildBorder(color: context.colors.surfaceVariant),
 
         // Configures the default border.
-        border: _buildBorder(color: AppColors.solitude),
+        border: _buildBorder(color: context.colors.surfaceVariant),
 
         // Configures the border when the text field is disabled.
-        disabledBorder: _buildBorder(color: AppColors.solitude),
+        disabledBorder: _buildBorder(color: context.colors.surfaceVariant),
 
         // Configures the border when the text field is enabled.
-        enabledBorder: _buildBorder(color: AppColors.solitude),
+        enabledBorder: _buildBorder(color: context.colors.surfaceVariant),
       ),
     );
   }

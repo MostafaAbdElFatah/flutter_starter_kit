@@ -1,7 +1,8 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../../extensions/context/context_extension.dart';
-
 
 /// A scaffold with configurable background visuals and optional keyboard dismiss.
 ///
@@ -186,4 +187,3 @@ class _ScaffoldShell extends StatelessWidget {
     );
   }
 }
-

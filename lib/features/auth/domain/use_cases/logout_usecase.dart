@@ -8,8 +8,7 @@ import '../repository/auth_repository.dart';
 /// This class encapsulates the business logic for logging out. It interacts with
 /// the [AuthRepository] to clear local session data and sign the user out.
 @lazySingleton
-class LogoutUseCase extends AsyncUseCase<AuthRepository, void, NoParams>{
-
+class LogoutUseCase extends AsyncUseCase<AuthRepository, void, NoParams> {
   /// Creates an instance of [LogoutUseCase].
   ///
   /// Requires an [AuthRepository] to be injected.

@@ -1,6 +1,5 @@
 part of 'failure.dart';
 
-
 /// An exception for unexpected errors that are not covered by other exception types.
 ///
 /// This can be used as a fallback for unknown errors.
@@ -20,6 +19,18 @@ class UnexpectedException extends Failure {
 /// there's an issue with the network connection during a server requests.
 class ServerException extends Failure {
   const ServerException(super.message);
+
+  @override
+  List<Object?> get props => [message];
+
+  @override
+  String toString() => message;
+}
+
+/// An exception thrown when request parameters fail validation before a
+/// network call is attempted.
+class ValidationException extends Failure {
+  const ValidationException(super.message);
 
   @override
   List<Object?> get props => [message];

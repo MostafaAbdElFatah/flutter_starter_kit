@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../core/infrastructure/domain/use_cases/usecase.dart';
 import '../../../../core/infrastructure/presentation/cubits/base_cubit.dart';
+import '../../../../core/services/analytics/analytics_service.dart';
 import '../../domain/entities/login_credentials.dart';
 import '../../domain/entities/register_credentials.dart';
 import '../../domain/entities/user.dart';
@@ -16,12 +19,7 @@ import '../../domain/use_cases/register_usecase.dart';
 
 part 'auth_state.dart';
 
-enum AuthOperation {
-  login,
-  register,
-  logout,
-  deleteAccount,
-}
+enum AuthOperation { login, register, logout, deleteAccount }
 
 /// The concrete implementation of the [AuthCubit].
 ///
@@ -37,24 +35,20 @@ class AuthCubit extends BaseCubit<AuthState> {
   //final IsLoggedInUseCase _isLoggedInUseCase;
   final DeleteAccountUseCase _deleteAccountUseCase;
   final GetAuthenticatedUserUseCase _getAuthenticatedUserUseCase;
+  final AnalyticsService _analyticsService;
 
   /// Creates an instance of [AuthCubitImpl].
   ///
   /// Requires all authentication-related use cases to be injected.
   AuthCubit({
-    required LoginUseCase loginUseCase,
-    required RegisterUseCase registerUseCase,
-    required LogoutUseCase logoutUseCase,
+    required this._loginUseCase,
+    required this._registerUseCase,
+    required this._logoutUseCase,
     required IsLoggedInUseCase isLoggedInUseCase,
-    required DeleteAccountUseCase deleteAccountUseCase,
-    required GetAuthenticatedUserUseCase getAuthenticatedUserUseCase,
-  }) : _loginUseCase = loginUseCase,
-        _registerUseCase = registerUseCase,
-        _logoutUseCase = logoutUseCase,
-         //_isLoggedInUseCase = isLoggedInUseCase,
-        _deleteAccountUseCase = deleteAccountUseCase,
-        _getAuthenticatedUserUseCase = getAuthenticatedUserUseCase,
-        super(const AuthInitial());
+    required this._deleteAccountUseCase,
+    required this._getAuthenticatedUserUseCase,
+    required this._analyticsService,
+  }) : super(const AuthInitial());
 
   /// A static helper method to retrieve the [AuthCubit] instance from the widget tree.
   ///
@@ -74,9 +68,18 @@ class AuthCubit extends BaseCubit<AuthState> {
   Future<void> checkAuthStatus() async {
     try {
       final loggedUser = _getAuthenticatedUserUseCase(NoParams());
-      emit(loggedUser != null
-          ? AuthAuthenticated(loggedUser)
-          : const AuthUnauthenticated());
+      if (loggedUser != null) {
+        unawaited(
+          _analyticsService.identifyUser(
+            userId: loggedUser.id,
+            userName: loggedUser.name,
+            email: loggedUser.email,
+          ),
+        );
+        emit(AuthAuthenticated(loggedUser));
+      } else {
+        emit(const AuthUnauthenticated());
+      }
     } catch (e) {
       // If checking auth status fails, assume the user is not logged in.
       emit(AuthError(e.toString()));
@@ -95,7 +98,16 @@ class AuthCubit extends BaseCubit<AuthState> {
         _loginUseCase(LoginCredentials(email: email, password: password)),
       );
       if (result.isCanceled) return;
-      emit(AuthAuthenticated(result.requireValue<User>()));
+      final user = result.requireValue<User>();
+      unawaited(
+        _analyticsService.identifyUser(
+          userId: user.id,
+          userName: user.name,
+          email: user.email,
+        ),
+      );
+      unawaited(_analyticsService.logLogin(method: 'email'));
+      emit(AuthAuthenticated(user));
     } catch (e) {
       emit(AuthError(e.toString()));
     }
@@ -115,11 +127,20 @@ class AuthCubit extends BaseCubit<AuthState> {
       final result = await runLatest<User>(
         AuthOperation.register,
         _registerUseCase(
-          RegisterCredentials(name: name, email: email, password: password,),
+          RegisterCredentials(name: name, email: email, password: password),
         ),
       );
       if (result.isCanceled) return;
-      emit(AuthAuthenticated(result.requireValue<User>()));
+      final user = result.requireValue<User>();
+      unawaited(
+        _analyticsService.identifyUser(
+          userId: user.id,
+          userName: user.name,
+          email: user.email,
+        ),
+      );
+      unawaited(_analyticsService.logSignUp(method: 'email'));
+      emit(AuthAuthenticated(user));
     } catch (e) {
       emit(AuthError(e.toString()));
     }
@@ -137,6 +158,7 @@ class AuthCubit extends BaseCubit<AuthState> {
         _logoutUseCase(NoParams()),
       );
       if (result.isCanceled) return;
+      unawaited(_analyticsService.clearUser());
       emit(const AuthUnauthenticated());
     } catch (e) {
       emit(AuthError(e.toString()));
@@ -155,6 +177,7 @@ class AuthCubit extends BaseCubit<AuthState> {
         _deleteAccountUseCase(NoParams()),
       );
       if (result.isCanceled) return;
+      unawaited(_analyticsService.clearUser());
       emit(const AuthUnauthenticated());
     } catch (e) {
       emit(AuthError(e.toString()));

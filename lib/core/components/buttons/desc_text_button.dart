@@ -32,10 +32,7 @@ class DescTextButton extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          desc,
-          style: AppColors.spunPearl.regular(fontSize: 12),
-        ),
+        Text(desc, style: context.caption),
         if (onTap != null)
           InkWell(
             onTap: onTap,
@@ -43,7 +40,10 @@ class DescTextButton extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
               child: Text(
                 title,
-                style: AppColors.white.black(fontSize: 14),
+                style: context.bodySmall.copyWith(
+                  color: context.colors.textPrimary,
+                  fontWeight: AppFontWeights.heavy,
+                ),
               ),
             ),
           ),

@@ -1,4 +1,7 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+
 import '../../domain/entities/environment.dart';
 
 class EnvironmentSwitcher extends StatelessWidget {

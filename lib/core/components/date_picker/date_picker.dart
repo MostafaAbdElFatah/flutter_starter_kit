@@ -77,7 +77,8 @@ class _DatePickerState extends State<DatePicker> {
       context: context,
       firstDate: widget.firstDate ?? DateTime(DateTime.now().year - 100),
       lastDate: widget.lastDate ?? DateTime(DateTime.now().year + 100),
-      initialDate: widget.selectedDate ??
+      initialDate:
+          widget.selectedDate ??
           (widget.firstDate != null && widget.firstDate!.isAfter(DateTime.now())
               ? widget.firstDate!
               : DateTime.now()),

@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -82,7 +84,9 @@ class SvgIcon extends StatelessWidget {
     final ColorFilter? colorFilter = isEnabled
         ? null
         : ColorFilter.mode(
-        color ?? disableColor ?? Colors.grey, BlendMode.srcIn);
+            color ?? disableColor ?? Colors.grey,
+            BlendMode.srcIn,
+          );
     final svgIcon = SvgPicture.asset(
       svgAssetPath,
       height: size,
@@ -95,9 +99,6 @@ class SvgIcon extends StatelessWidget {
         child: const CircularProgressIndicator(),
       ),
     );
-    return Padding(
-      padding: padding,
-      child: svgIcon,
-    );
+    return Padding(padding: padding, child: svgIcon);
   }
 }

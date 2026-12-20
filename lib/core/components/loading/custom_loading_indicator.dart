@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
-import '../../constants/app_colors.dart';
+import '../../core.dart';
 
 /// A custom loading indicator widget that displays an orbit-style loading animation.
 class OrbitLoadingView extends StatelessWidget {
@@ -98,7 +97,7 @@ class CustomLoadingIndicator extends StatelessWidget {
         // Circular shape for the container
         shape: const StadiumBorder(),
         // Use theme's primary color if background color is not provided
-        color: backgroundColor ?? Theme.of(context).primaryColor,
+        color: backgroundColor ?? context.colors.primary,
       ),
       // Center the loading indicator
       alignment: Alignment.center,
@@ -106,15 +105,16 @@ class CustomLoadingIndicator extends StatelessWidget {
         // Width of the loading animation stroke
         strokeWidth: 2,
         // Background color of the loading path
-        pathBackgroundColor: Theme.of(context).primaryColor,
+        pathBackgroundColor: context.colors.primary,
         // Transparent background for the loading indicator
         backgroundColor: Colors.transparent,
-        colors: colors ??
+        colors:
+            colors ??
             [
               // Default colors if not provided
-              AppColors.white,
-              AppColors.white,
-              AppColors.white,
+              context.colors.onPrimary,
+              context.colors.onPrimary,
+              context.colors.onPrimary,
             ],
         // Default animation type if not provided
         indicatorType: indicatorType ?? Indicator.ballClipRotateMultiple,

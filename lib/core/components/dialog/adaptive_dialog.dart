@@ -150,16 +150,18 @@ class AdaptiveDialog extends StatelessWidget {
                   options.svgAssetPath != null ||
                   options.imageAssetPath != null ||
                   options.imageType != null) ...[
-                _buildIcon(),
+                _buildIcon(context),
                 SizedBox(height: 10.h),
               ],
               if (options.title != null) ...[
                 Text(
                   options.title!,
                   textAlign: TextAlign.center,
-                  style: AppColors.white
-                      .bold(fontSize: 18)
-                      .copyWith(color: options.titleColor),
+                  style: context.sectionTitle.copyWith(
+                    fontSize: AppFontSizes.xl,
+                    fontWeight: AppFontWeights.bold,
+                    color: options.titleColor ?? context.colors.textPrimary,
+                  ),
                 ),
                 SizedBox(height: 20.h),
               ],
@@ -167,9 +169,9 @@ class AdaptiveDialog extends StatelessWidget {
                 Text(
                   options.message!,
                   textAlign: TextAlign.center,
-                  style: AppColors.white
-                      .regular(fontSize: 14)
-                      .copyWith(color: options.messageColor),
+                  style: context.bodySmall.copyWith(
+                    color: options.messageColor ?? context.colors.textSecondary,
+                  ),
                 ),
                 SizedBox(height: 20.h),
               ],
@@ -177,19 +179,13 @@ class AdaptiveDialog extends StatelessWidget {
                 options.content!,
                 SizedBox(height: 20.h),
               ],
-              if (options.onCancelPressed != null &&
-                  options.onCancelPressed != null)
+              if (options.onCancelPressed != null ||
+                  options.cancelLabel != null)
                 Row(
                   children: [
-                    Expanded(
-                      flex: 3,
-                      child: _buildConfirmButton(context),
-                    ),
+                    Expanded(flex: 3, child: _buildConfirmButton(context)),
                     SizedBox(width: 10.w),
-                    Expanded(
-                      flex: 2,
-                      child: _buildCancelButton(context),
-                    ),
+                    Expanded(flex: 2, child: _buildCancelButton(context)),
                   ],
                 )
               else
@@ -205,7 +201,7 @@ class AdaptiveDialog extends StatelessWidget {
   //            Helpers
   // ================================
 
-  Widget _buildIcon() {
+  Widget _buildIcon(BuildContext context) {
     final double width = options.imageWidth ?? 80.w;
     final double height = options.imageHeight ?? 80.w;
 
@@ -219,11 +215,7 @@ class AdaptiveDialog extends StatelessWidget {
 
     if (options.icon != null) {
       final double size = options.imageWidth ?? options.imageHeight ?? 80.w;
-      return Icon(
-        options.icon,
-        size: size,
-        color: AppColors.white,
-      );
+      return Icon(options.icon, size: size, color: context.colors.textPrimary);
     }
 
     return SvgPicture.asset(
@@ -235,21 +227,26 @@ class AdaptiveDialog extends StatelessWidget {
 
   Widget _buildConfirmButton(BuildContext context) => FlexibleElevatedButton(
     padding: EdgeInsets.zero,
-    onPressed:
-    options.onConfirmPressed ?? () => Navigator.of(context).pop(),
-    label: options.confirmLabel ?? LocalizationKeys.ok,
+    onPressed: options.onConfirmPressed ?? () => Navigator.of(context).pop(),
+    label: options.confirmLabel ?? LocalizationKeys.ok.localized(),
     backgroundColor: options.confirmBackground,
     buttonStyle: options.confirmButtonStyle,
-    textStyle: AppColors.white.bold(fontSize: 14),
+    textStyle: context.buttonText.copyWith(
+      color: context.colors.onPrimary,
+      fontWeight: AppFontWeights.bold,
+    ),
   );
 
   Widget _buildCancelButton(BuildContext context) => FlexibleElevatedButton(
     padding: EdgeInsets.zero,
-    label: options.cancelLabel ?? LocalizationKeys.cancel,
+    label: options.cancelLabel ?? LocalizationKeys.cancel.localized(),
     onPressed: options.onCancelPressed ?? () => Navigator.of(context).pop(),
     backgroundColor: options.cancelBackground,
     buttonStyle: options.cancelButtonStyle,
-    textStyle: AppColors.white.bold(fontSize: 14),
+    textStyle: context.buttonText.copyWith(
+      color: context.colors.onPrimary,
+      fontWeight: AppFontWeights.bold,
+    ),
   );
 }
 
@@ -281,19 +278,19 @@ extension AlertTypeX on AlertType {
     };
   }
 }
+
 /// Extension methods for [BuildContext] to simplify showing design-system dialogs.
 extension DialogX on BuildContext {
   /// Displays a customized dialog based on the app's design system.
   ///
   /// This is the base method used by other dialog helpers in this extension.
   Future<T?> openAdaptiveDialog<T>(
-      AdaptiveDialogOptions options, {
-        bool barrierDismissible = true,
-        OpenMode mode = OpenMode.drops,
-      }) =>
-      openDialog<T>(
-        mode: mode,
-        barrierDismissible: barrierDismissible,
-        child: AdaptiveDialog(options: options),
-      );
+    AdaptiveDialogOptions options, {
+    bool barrierDismissible = true,
+    OpenMode mode = OpenMode.drops,
+  }) => openDialog<T>(
+    mode: mode,
+    barrierDismissible: barrierDismissible,
+    child: AdaptiveDialog(options: options),
+  );
 }

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart' as ui;
-import 'package:flutter/material.dart' hide TextDirection;
-import 'package:easy_localization/easy_localization.dart';
+import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -62,12 +62,11 @@ enum AppLocale {
 
   static Future<void> set(BuildContext context, AppLocale locale) async {
     await context.setLocale(locale.locale);
+    if (!context.mounted) return;
+    Phoenix.rebirth(context);
   }
 
-  static Future<void> setByIsArabic(
-    BuildContext context,
-    bool isArabic,
-  ) async {
+  static Future<void> setByIsArabic(BuildContext context, bool isArabic) async {
     await set(context, isArabic ? AppLocale.arabic : AppLocale.english);
   }
 
@@ -98,6 +97,12 @@ extension LocaleX on Locale {
   /// Returns `true` if this locale matches the English app locale.
   bool get isEnglish => _matches(AppLocale.english);
 
+  /// Gets the app locale for this locale
+  AppLocale get appLocale => AppLocale.values.firstWhere(
+    (l) => languageCode == l.code,
+    orElse: () => AppLocale.arabic,
+  );
+
   /// Compares this locale with the given [AppLocale].
   bool _matches(AppLocale appLocale) => languageCode == appLocale.code;
 }
@@ -106,6 +111,9 @@ extension LocaleX on Locale {
 extension LocaleConfigExtension on BuildContext {
   /// Gets the current locale from context
   Locale get currentLocale => Localizations.localeOf(this);
+
+  /// Gets the current app locale from context
+  AppLocale get appLocale => locale.appLocale;
 
   /// Checks if current locale is RTL
   bool get isRTL => AppLocale.isRTL(currentLocale);
@@ -120,12 +128,14 @@ extension LocaleConfigExtension on BuildContext {
   ui.TextDirection get textDirection =>
       AppLocale.getTextDirection(currentLocale);
 
-  // Logic to toggle language
+  /// Logic to toggle language
   void toggleLanguage() {
     AppLocale.toggle(this);
   }
 
-  void setLanguage(bool isArabic) {
-    AppLocale.setByIsArabic(this, isArabic);
-  }
+  /// Sets the language for this context
+  void setLanguage(bool isArabic) => AppLocale.setByIsArabic(this, isArabic);
+
+  /// Sets the app locale for this context
+  void setAppLocale(AppLocale locale) => AppLocale.set(this, locale);
 }

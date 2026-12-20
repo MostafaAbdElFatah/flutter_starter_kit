@@ -6,26 +6,27 @@ import '../../../utils/app_locale.dart';
 import '../storage/secure_storage_service.dart';
 import 'api_endpoint.dart';
 
-/// A Dio interceptor that adds the API key and authorization token to requests.
+/// Dio interceptor that attaches API key, locale, base URL, and bearer token.
 ///
-/// This interceptor is responsible for:
-/// - Adding the `X-Api-Key` header from the application's configuration.
-/// - Adding the `Authorization` header with a bearer token if one is available.
-
+/// Reads the active [EnvironmentConfigService] configuration per request so
+/// runtime environment switches take effect immediately without recreating Dio.
+///
+/// Example usage:
+/// ```dart
+/// dio.interceptors.add(apiInterceptor);
+/// ```
 @lazySingleton
 class APIInterceptor extends Interceptor {
   final AppLocaleState _appLocaleState;
   final SecureStorageService _secureStorage;
   final EnvironmentConfigService _environmentConfigService;
 
-  /// Creates a new [APIInterceptor] instance.
+  /// Creates an [APIInterceptor] wired to locale, secure storage, and env config.
   APIInterceptor({
-    required AppLocaleState appLocaleState,
-    required SecureStorageService secureStorage,
-    required EnvironmentConfigService environmentConfigService,
-  }) : _appLocaleState = appLocaleState,
-        _secureStorage = secureStorage,
-        _environmentConfigService = environmentConfigService;
+    required this._appLocaleState,
+    required this._secureStorage,
+    required this._environmentConfigService,
+  });
 
   @override
   Future<void> onRequest(
@@ -34,23 +35,20 @@ class APIInterceptor extends Interceptor {
   ) async {
     final appConfig = _environmentConfigService.currentApiConfig;
 
-    // Add the API key to the request headers.
+    // Attach the active environment API key and current locale code.
     options.headers['X-Api-Key'] = appConfig.apiKey;
-
-    // Add the current languageCode to the request headers.
     options.headers['Accept-Language'] = _appLocaleState.current.languageCode;
 
-    // Add the authorization token if it exists.
+    // Attach bearer authorization when a persisted session token exists.
     final token = await _secureStorage.getToken();
     if (token != null) {
       options.headers['Authorization'] = 'Bearer $token';
     }
 
     final endpoint = options.extra['endpoint'] as APIEndpoint?;
-
     if (endpoint != null && endpoint.isCompositeUrl) {
-      // BASE + ENDPOINT -> inject the current base URL from ConfigService
-      options.baseUrl = _environmentConfigService.currentApiConfig.baseUrl;
+      // Resolve composite endpoints against the active environment base URL.
+      options.baseUrl = appConfig.baseUrl;
     }
     options.extra.remove('endpoint');
     super.onRequest(options, handler);

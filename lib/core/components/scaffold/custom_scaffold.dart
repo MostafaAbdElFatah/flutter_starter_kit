@@ -1,6 +1,8 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import '../../extensions/context/context_extension.dart';
 
+import '../../extensions/context/context_extension.dart';
 
 /// A customizable scaffold widget that wraps Flutter's [Scaffold] with additional
 /// configurations and default styling.
@@ -74,7 +76,8 @@ class CustomScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Determine the background color, falling back to a theme color if not provided.
-    final Color bgColor = backgroundColor ?? Theme.of(context).colorScheme.surface;
+    final Color bgColor =
+        backgroundColor ?? Theme.of(context).colorScheme.surface;
 
     final Widget scaffoldBody = useSafeArea ? SafeArea(child: body!) : body!;
 
@@ -90,20 +93,17 @@ class CustomScaffold extends StatelessWidget {
         body: scaffoldBody, // Set the (possibly wrapped) body.
         bottomSheet: bottomSheet, // Set the bottom sheet if provided.
         bottomNavigationBar:
-        bottomNavigationBar, // Set the bottom navigation bar if provided.
+            bottomNavigationBar, // Set the bottom navigation bar if provided.
         floatingActionButton: floatingActionButton, // Set the FAB if provided.
         floatingActionButtonLocation:
-        floatingActionButtonLocation, // Set FAB location if provided.
+            floatingActionButtonLocation, // Set FAB location if provided.
         resizeToAvoidBottomInset:
-        resizeToAvoidBottomInset, // Control resizing behavior.
+            resizeToAvoidBottomInset, // Control resizing behavior.
       ),
     );
   }
 
-
   // ================================
   //        Helper Methods
   // ================================
-
-
 }

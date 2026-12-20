@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:hive_ce/hive.dart';
 import 'package:injectable/injectable.dart';
 
@@ -10,7 +11,7 @@ import 'storage_service.dart';
 ///
 /// This service encrypts the Hive box to protect sensitive data. It depends on a
 /// [SecureStorageService] to persist the encryption key securely.
-@Injectable(as: DiskCacheService)
+@LazySingleton(as: DiskCacheService)
 class HiveStorageService implements DiskCacheService {
   late Box _box;
   final SecureStorageService _secureStorage;
@@ -122,5 +123,8 @@ class HiveStorageService implements DiskCacheService {
     }
   }
 
-  clear() => _box.clear();
+  @override
+  Future<void> clear() async {
+    await _box.clear();
+  }
 }

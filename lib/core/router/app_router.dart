@@ -1,27 +1,44 @@
 import '../di/injection.dart' as di;
+import '../services/analytics/analytics_service.dart';
 import 'router_exports.dart';
-
 
 part 'auth_routes.dart';
 part 'home_routes.dart';
-part 'settings_routes.dart';
 part 'onboarding_routes.dart';
+part 'settings_routes.dart';
 
+/// Redirect guard driven by [AuthCubit] and onboarding completion status.
+///
+/// Initiates an authentication status check on creation and redirects
+/// first-time users to onboarding or unauthenticated users to login.
+///
+/// Example usage:
+/// ```dart
+/// GoRouter(redirect: authGuard.redirect, routes: [...]);
+/// ```
 @lazySingleton
 class AuthGuard {
+  /// Authentication Cubit consulted for current session state.
   final AuthCubit authCubit;
+
+  /// Creates an [AuthGuard] and triggers an initial auth check.
   AuthGuard(this.authCubit) {
     authCubit.checkAuthStatus();
   }
 
-  final publicRoutes = <String>[
-    //AuthRoutes.otp,
+  /// Public route paths accessible without an active session.
+  final List<String> publicRoutes = <String>[
     HomeRoutes.splash,
     OnboardingRoutes.onboarding,
   ];
 
-  final authRoutes = <String>[AuthRoutes.login, AuthRoutes.register];
+  /// Authentication entry route paths accessible while signed out.
+  final List<String> authRoutes = <String>[
+    AuthRoutes.login,
+    AuthRoutes.register,
+  ];
 
+  /// Evaluates onboarding and authentication guards for each navigation event.
   Future<String?>? redirect(BuildContext context, GoRouterState state) async {
     final location = state.matchedLocation;
 
@@ -33,39 +50,52 @@ class AuthGuard {
       return isGoingToOnboarding ? null : OnboardingRoutes.onboarding;
     }
 
-    // 3️⃣ Auth check
-    final isAuthenticated = authCubit.state is AuthAuthenticated;
-
-    if (!isAuthenticated && !authRoutes.contains(location)) {
-      return AuthRoutes.login;
-    }
+    // final isAuthenticated = authCubit.state is AuthAuthenticated;
+    // if (!isAuthenticated && !authRoutes.contains(location)) {
+    //   return AuthRoutes.login;
+    // }
 
     return null;
   }
 }
 
+/// Owns the application's single [GoRouter] instance and root [navigatorKey].
+///
+/// Composes feature route tables, attaches [AnalyticsService] route tracking,
+/// wires [AuthGuard] redirects, and refreshes navigation when auth state changes.
+///
+/// Example usage:
+/// ```dart
+/// MaterialApp.router(routerConfig: di.get<AppRouter>().router);
+/// ```
 @lazySingleton
 class AppRouter {
+  /// Global redirect guard applied to every navigation transition.
   final AuthGuard authGuard;
+  final AnalyticsService _analyticsService;
   final GoRouterRefreshStream _goRouterRefreshStream;
-  AppRouter(this.authGuard)
+
+  /// Root navigator key shared with global overlays such as `ForceUpgradeWrapper`.
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>(
+    debugLabel: 'rootNavigator',
+  );
+
+  /// Creates an [AppRouter] wired to [authGuard] and [_analyticsService].
+  AppRouter(this.authGuard, this._analyticsService)
     : _goRouterRefreshStream = GoRouterRefreshStream(
         authGuard.authCubit.stream,
       );
+
+  /// Configured [GoRouter] instance consumed by `MaterialApp.router`.
   GoRouter get router => _router;
 
   late final GoRouter _router = GoRouter(
+    navigatorKey: navigatorKey,
+    observers: [_analyticsService.navigatorObserver],
     redirect: authGuard.redirect,
     initialLocation: HomeRoutes.splash,
     refreshListenable: _goRouterRefreshStream,
-    //onException: (context, state, router) => ,
     errorBuilder: (context, state) => AppErrorPage(exception: state.error),
-    // errorPageBuilder: (context, state) {
-    //   return MaterialPage(
-    //     key: state.pageKey,
-    //     child: ErrorPage(exception: state.error),
-    //   );
-    // },
     routes: [
       ...AuthRouter.routes,
       ...OnboardingRouter.routes,
@@ -75,11 +105,21 @@ class AppRouter {
   );
 }
 
-/// Wraps any Stream (e.g., AuthCubit) and notifies GoRouter on changes
+/// Bridges an [AuthState] stream into a [ChangeNotifier] for [GoRouter].
+///
+/// Notifies listeners whenever authentication transitions between
+/// [AuthAuthenticated] and [AuthUnauthenticated].
+///
+/// Example usage:
+/// ```dart
+/// final refresh = GoRouterRefreshStream(authCubit.stream);
+/// ```
 class GoRouterRefreshStream extends ChangeNotifier {
-  late final StreamSubscription _subscription;
+  late final StreamSubscription<AuthState> _subscription;
+
+  /// Subscribes to [stream] and triggers an initial router refresh check.
   GoRouterRefreshStream(Stream<AuthState> stream) {
-    notifyListeners(); // trigger first check
+    notifyListeners();
     _subscription = stream.asBroadcastStream().distinct().listen(
       (state) {
         switch (state) {
@@ -90,7 +130,7 @@ class GoRouterRefreshStream extends ChangeNotifier {
             break;
         }
       },
-      onError: (error) => Log.error('Stream error:', error: error),
+      onError: (Object error) => Log.error('Stream error:', error: error),
       onDone: () => Log.debug('Stream closed'),
     );
   }

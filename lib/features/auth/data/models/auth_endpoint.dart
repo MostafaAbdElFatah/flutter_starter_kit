@@ -12,7 +12,6 @@ import '../../domain/entities/register_credentials.dart';
 /// instance is created and shared throughout the application.
 @lazySingleton
 class AuthEndpoints {
-
   /// Returns the endpoint for send otp logging phone.
   APIEndpoint sendOtp(String phone) => APIEndpoint(
     endpoint: '/request-otp',
@@ -42,4 +41,3 @@ class AuthEndpoints {
   APIEndpoint deleteAccount() =>
       APIEndpoint(endpoint: '/delete-profile', method: HttpMethod.post);
 }
-

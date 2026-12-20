@@ -17,4 +17,21 @@ class AppConstants {
 
   /// The key for storing whether the user has completed the onboarding flow.
   static const String onboardingCompleteKey = 'onboarding_complete';
+
+  // ===========================================================================
+  // TikTok Events SDK Configuration
+  // ===========================================================================
+
+  /// Android application package name registered in TikTok Events Manager
+  /// (e.g., 'com.example.bustani').
+  static const String tikTokAndroidPackageName = 'com.bustani.bustani';
+
+  /// TikTok App ID for Android from TikTok Events Manager.
+  static const String tikTokAndroidAppId = '';
+
+  /// Apple App Store ID registered in TikTok Events Manager (e.g., '123456789').
+  static const String tikTokIosAppStoreId = '';
+
+  /// TikTok App ID for iOS from TikTok Events Manager.
+  static const String tikTokIosAppId = '';
 }

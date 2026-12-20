@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:injectable/injectable.dart' hide Environment;
 
 import '../../../../core/infrastructure/domain/use_cases/usecase.dart';
@@ -15,13 +15,14 @@ import '../../domain/use_cases/get_environment_config_use_case.dart';
 import '../../domain/use_cases/update_environment_configuration_use_case.dart';
 
 part 'environment_state.dart';
+
 /// '';
 /// The concrete implementation of the [EnvironmentCubit].
 ///
 /// This class manages the state of the environment configuration by interacting
 /// with the appropriate use cases.
 @injectable
-final class EnvironmentCubit extends BaseCubit<EnvironmentState>{
+final class EnvironmentCubit extends BaseCubit<EnvironmentState> {
   late APIConfig _config;
   final DeveloperLoginUseCase _developerLoginUseCase;
   final GetCurrentApiConfigUseCase _getCurrentApiConfigUseCase;
@@ -31,17 +32,12 @@ final class EnvironmentCubit extends BaseCubit<EnvironmentState>{
 
   /// Creates an instance of [EnvironmentCubitImpl].
   EnvironmentCubit({
-    required DeveloperLoginUseCase developerLoginUseCase,
-    required GetCurrentApiConfigUseCase getCurrentApiConfigUseCase,
-    required GetEnvironmentConfigUseCase getEnvironmentConfigUseCase,
-    required GetCurrentEnvironmentUseCase getCurrentEnvironmentUseCase,
-    required UpdateEnvironmentConfigUseCase updateEnvironmentConfigUseCase,
-  }) : _developerLoginUseCase = developerLoginUseCase,
-        _getCurrentApiConfigUseCase = getCurrentApiConfigUseCase,
-        _getEnvironmentConfigUseCase = getEnvironmentConfigUseCase,
-        _getCurrentEnvironmentUseCase = getCurrentEnvironmentUseCase,
-        _updateEnvironmentConfigUseCase = updateEnvironmentConfigUseCase,
-        super(const EnvironmentInitial());
+    required this._developerLoginUseCase,
+    required this._getCurrentApiConfigUseCase,
+    required this._getEnvironmentConfigUseCase,
+    required this._getCurrentEnvironmentUseCase,
+    required this._updateEnvironmentConfigUseCase,
+  }) : super(const EnvironmentInitial());
 
   /// A static helper method to retrieve the [AuthCubit] instance from the widget tree.
   ///

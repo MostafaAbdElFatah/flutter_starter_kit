@@ -106,7 +106,7 @@ extension JsonParsing on Map<String, dynamic> {
   /// Throws an [Exception] if the key is missing, null.
   T getEnum<T, V>(String key, T Function(V) fromValue) =>
       getEnumOrNull<T, V>(key, fromValue) ??
-          (throw Exception('Key "$key" not found or not a valid JSON object.'));
+      (throw Exception('Key "$key" not found or not a valid JSON object.'));
 
   /// Returns the nested En at [key] parsed via a provided [fromValue] factory.
   /// Returns null if the key is missing, null.
@@ -119,7 +119,7 @@ extension JsonParsing on Map<String, dynamic> {
   /// Throws an [Exception] if the key is missing, null, or not a JSON object.
   T getObject<T>(String key, T Function(Map<String, dynamic>) fromJson) =>
       getObjectOrNull(key, fromJson) ??
-          (throw Exception('Key "$key" not found or not a valid JSON object.'));
+      (throw Exception('Key "$key" not found or not a valid JSON object.'));
 
   /// Returns the nested object at [key] parsed via a provided [fromJson] factory.
   /// Returns null if the key is missing, null, or not a JSON object.
@@ -133,9 +133,9 @@ extension JsonParsing on Map<String, dynamic> {
   /// Returns the nested list at [key] parsed via a provided [fromJson] factory.
   /// Returns an empty list if the key is missing, null, or not a JSON list.
   List<T> getTypedList<T>(
-      String key,
-      T Function(Map<String, dynamic>) fromJson,
-      ) {
+    String key,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
     if (!hasValue(key)) return <T>[];
     final value = this[key];
     if (value is! List) return <T>[];

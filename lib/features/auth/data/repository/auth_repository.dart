@@ -24,12 +24,10 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remoteDataSource;
 
   AuthRepositoryImpl({
-    required DeviceServices deviceServices,
-    required AuthLocalDataSource localDataSource,
-    required AuthRemoteDataSource remoteDataSource,
-  }) : _deviceServices = deviceServices,
-       _localDataSource = localDataSource,
-       _remoteDataSource = remoteDataSource;
+    required this._deviceServices,
+    required this._localDataSource,
+    required this._remoteDataSource,
+  });
 
   // ---------------------------------------------------------------------------
   // Auth Management
@@ -65,7 +63,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       // Make the API call and process the response.
       final result = await _remoteDataSource.register(credentials);
-      return _processAuthResponse(result);
+      return await _processAuthResponse(result);
     } catch (e) {
       throw Failure.handle(e);
     }
@@ -89,7 +87,7 @@ class AuthRepositoryImpl implements AuthRepository {
       final result = await _remoteDataSource.login(
         credentials.copyWith(deviceName: deviceName),
       );
-      return _processAuthResponse(result);
+      return await _processAuthResponse(result);
     } catch (e) {
       // Re-throw the exception to be handled by the use case/cubit.
       throw Failure.handle(e);

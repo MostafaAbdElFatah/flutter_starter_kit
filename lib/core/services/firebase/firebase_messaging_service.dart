@@ -1,5 +1,5 @@
-import 'dart:io';
 import 'dart:async';
+import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -13,12 +13,11 @@ import 'firebase_analytics_service.dart';
 import 'firebase_crashlytics_service.dart';
 import 'firebase_service.dart';
 
+/// Callback signature invoked whenever an FCM registration token should sync.
 typedef FCMTokenSyncHandler =
     Future<void> Function(String token, String reason);
 
-/// Background handler for FCM messages.
-///
-/// Must be a top-level function to be invoked by the platform isolate.
+/// Top-level background handler for incoming Firebase Cloud Messaging payloads.
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   if (Firebase.apps.isEmpty) {
@@ -32,26 +31,25 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   }
 }
 
-/// A service that wires Firebase Messaging into the app lifecycle.
+/// Service that wires Firebase Cloud Messaging into the application lifecycle.
 ///
-/// Responsibilities:
-/// - Initialize Firebase.
-/// - Request notification permissions.
-/// - Listen to foreground/background/terminated messages.
-/// - Sync the FCM token with the backend when needed.
+/// Coordinates Firebase initialization, push permissions, foreground/background
+/// message listeners, analytics events, Crashlytics reporting, and token sync.
+///
+/// Example usage:
+/// ```dart
+/// await firebaseMessageService.syncTokenOnLogin();
+/// ```
 @lazySingleton
 class FirebaseMessageService {
+  /// Creates a [FirebaseMessageService] with its required infrastructure deps.
   FirebaseMessageService({
-    required FirebaseService firebaseService,
-    required FirebaseAnalyticsService analyticsService,
-    required FirebaseCrashlyticsService crashlyticsService,
-    required AuthRepository authRepository,
-    required LocalNotificationService localNotificationService,
-  }) : _localNotificationService = localNotificationService,
-       _authRepository = authRepository,
-       _firebaseService = firebaseService,
-       _analyticsService = analyticsService,
-       _crashlyticsService = crashlyticsService;
+    required this._firebaseService,
+    required this._analyticsService,
+    required this._crashlyticsService,
+    required this._authRepository,
+    required this._localNotificationService,
+  });
 
   late final FirebaseMessaging _messaging;
   final LocalNotificationService _localNotificationService;
@@ -66,9 +64,7 @@ class FirebaseMessageService {
   StreamSubscription<String>? _tokenRefreshSubscription;
   FCMTokenSyncHandler? _tokenSyncHandler;
 
-  /// Initializes Firebase and configures messaging handlers.
-  ///
-  /// Call this once on app start (after DI is ready).
+  /// Initializes Firebase and configures push messaging listeners.
   @PostConstruct(preResolve: true)
   Future<void> init() async {
     if (_initialized) return;
@@ -92,27 +88,32 @@ class FirebaseMessageService {
     _initialized = true;
   }
 
-  /// Optional app-level callback for syncing token with backend.
+  /// Registers an optional app-level callback for syncing the FCM token.
   void setTokenSyncHandler(FCMTokenSyncHandler handler) {
     _tokenSyncHandler = handler;
   }
 
+  /// Clears any previously registered FCM token sync callback.
   void clearTokenSyncHandler() {
     _tokenSyncHandler = null;
   }
 
+  /// Retrieves the current FCM registration token, initializing if needed.
   Future<String?> getToken() async {
     if (!_initialized) await init();
+    // FID registration (`register()`) is disabled in native manifests while the
+    // backend targets standard FCM registration tokens.
+    // ignore: deprecated_member_use
     return _messaging.getToken();
   }
 
-  /// Explicitly syncs the token after a successful login.
+  /// Explicitly syncs the FCM token after a successful login.
   Future<void> syncTokenOnLogin() async {
     if (!_initialized) await init();
     await _syncToken(reason: 'login');
   }
 
-  /// Explicitly dispose stream subscriptions when needed.
+  /// Cancels active message and token stream subscriptions.
   Future<void> dispose() async {
     await _foregroundSubscription?.cancel();
     await _openedAppSubscription?.cancel();
@@ -122,10 +123,6 @@ class FirebaseMessageService {
     _tokenRefreshSubscription = null;
     _initialized = false;
   }
-
-  // ---------------------------------------------------------------------------
-  // Messaging setup
-  // ---------------------------------------------------------------------------
 
   Future<void> _requestPermissions() async {
     try {
@@ -194,6 +191,9 @@ class FirebaseMessageService {
   }
 
   void _registerTokenRefreshListener() {
+    // FID registration (`onRegistered`) requires native FID opt-in and backend
+    // migration; listen to standard FCM token refreshes until then.
+    // ignore: deprecated_member_use
     _tokenRefreshSubscription = _messaging.onTokenRefresh.listen((token) async {
       await _syncTokenValue(token, reason: 'refresh');
     });
@@ -201,6 +201,8 @@ class FirebaseMessageService {
 
   Future<void> _syncToken({required String reason}) async {
     try {
+      // Standard FCM registration token required by backend (see getToken).
+      // ignore: deprecated_member_use
       final token = await _messaging.getToken();
       if (token == null || token.isEmpty) {
         Log.debug('No FCM token available ($reason).');
@@ -255,10 +257,6 @@ class FirebaseMessageService {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Message handlers
-  // ---------------------------------------------------------------------------
-
   Future<void> _handleForegroundMessage(RemoteMessage message) async {
     if (!kIsWeb && Platform.isIOS) return;
 
@@ -274,7 +272,7 @@ class FirebaseMessageService {
     try {
       await _localNotificationService.showNotification(
         id: _notificationId(message),
-        title: title ?? 'UrPass',
+        title: title ?? 'Bustani',
         body: body ?? '',
       );
       await _analyticsService.logEvent(
@@ -301,7 +299,6 @@ class FirebaseMessageService {
       name: 'push_notification_opened',
       parameters: {'has_data': message.data.isNotEmpty},
     );
-    // TODO: Add navigation/deep-link handling as needed.
   }
 
   int _notificationId(RemoteMessage message) {

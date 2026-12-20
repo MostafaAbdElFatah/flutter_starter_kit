@@ -28,7 +28,7 @@ class BorderedContainer extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(borderRadius ?? 10.w),
         border: Border.all(
-          color: borderColor ?? AppColors.white,
+          color: borderColor ?? context.colors.border,
           width: borderWidth,
         ),
       ),

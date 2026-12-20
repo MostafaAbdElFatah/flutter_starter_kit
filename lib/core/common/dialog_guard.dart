@@ -23,7 +23,7 @@ typedef CloseActiveModal = Future<void> Function();
 class DialogGuard {
   final List<CloseActiveModal> _activeClosers = <CloseActiveModal>[];
   final Queue<Future<void> Function()> _deferredQueue =
-  Queue<Future<void> Function()>();
+      Queue<Future<void> Function()>();
   bool _isDrainPaused = false;
 
   bool get canShow => _activeClosers.isEmpty;
@@ -41,21 +41,19 @@ class DialogGuard {
         return _track(open: open, closeActive: closeActive);
       case OpenMode.defers:
         if (!hasVisibleModal) {
-          return _track(open: open, closeActive: closeActive);
+          return await _track(open: open, closeActive: closeActive);
         }
         final completer = Completer<T?>();
-        _deferredQueue.add(
-              () async {
-            if (completer.isCompleted) return;
-            try {
-              completer.complete(
-                await _track(open: open, closeActive: closeActive),
-              );
-            } catch (error, stackTrace) {
-              completer.completeError(error, stackTrace);
-            }
-          },
-        );
+        _deferredQueue.add(() async {
+          if (completer.isCompleted) return;
+          try {
+            completer.complete(
+              await _track(open: open, closeActive: closeActive),
+            );
+          } catch (error, stackTrace) {
+            completer.completeError(error, stackTrace);
+          }
+        });
         return completer.future;
       case OpenMode.stacks:
         return _track(open: open, closeActive: closeActive);
@@ -67,7 +65,7 @@ class DialogGuard {
           if (hasActiveModal) {
             await Future<void>.delayed(const Duration(milliseconds: 150));
           }
-          return _track(open: open, closeActive: closeActive);
+          return await _track(open: open, closeActive: closeActive);
         } finally {
           _isDrainPaused = false;
           _drainQueue();

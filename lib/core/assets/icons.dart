@@ -33,5 +33,4 @@ abstract class SvgIcons {
   static const starBorder = "$_commonPath/star_border.svg";
   static const whiteStar = "$_commonPath/white-star.svg";
   static const yellowStar = "$_commonPath/yellow-star.svg";
-
 }

@@ -4,7 +4,10 @@ import '../../../services/parser/payload_parser.dart';
 import '../../../utils/log.dart';
 import 'api_client.dart';
 
+/// Contract for turning a decoded API envelope (status/message/data) into a
+/// typed model of `T` via the endpoint's [APICallback].
 abstract class APIResponseParser {
+  /// Parses [data] into a `T`, given the response [statusCode]/[message].
   Future<T> parse<T>({
     required int? statusCode,
     required String? message,
@@ -13,6 +16,9 @@ abstract class APIResponseParser {
   });
 }
 
+/// [APIResponseParser] that offloads decoding to a background isolate (via
+/// [PayloadParser]) to keep the UI thread responsive, falling back to
+/// main-isolate parsing if the isolate hop fails.
 @LazySingleton(as: APIResponseParser)
 class IsolateAPIResponseParser implements APIResponseParser {
   static const String _parserKey = 'parser';
@@ -22,7 +28,7 @@ class IsolateAPIResponseParser implements APIResponseParser {
   final PayloadParser _payloadParser;
 
   IsolateAPIResponseParser(PayloadParser payloadParser)
-      : _payloadParser = payloadParser;
+    : _payloadParser = payloadParser;
 
   @override
   Future<T> parse<T>({
@@ -32,7 +38,7 @@ class IsolateAPIResponseParser implements APIResponseParser {
     required APICallback parser,
   }) async {
     try {
-      return _payloadParser.parse<T>(
+      return await _payloadParser.parse<T>(
         input: <String, dynamic>{
           _parserKey: parser,
           _statusCodeKey: statusCode,

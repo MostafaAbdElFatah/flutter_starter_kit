@@ -1,5 +1,3 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/core.dart';
 import '../../../../core/utils/validators/password_validator.dart';
 import '../../../../core/utils/validators/user_name_validator.dart';
@@ -26,22 +24,22 @@ class _RegisterPageState extends State<RegisterPage> {
     _emailController.dispose();
     _phoneController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(LocalizationKeys.register)),
+      appBar: AppBar(title: Text(LocalizationKeys.register.localized())),
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
             // Navigate to home
             context.go('/');
           } else if (state is AuthError) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         builder: (context, state) {
@@ -55,13 +53,14 @@ class _RegisterPageState extends State<RegisterPage> {
                 key: _formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     40.spacingHeight,
                     CustomTextField(
                       maxLines: 1,
                       controller: _nameController,
-                      hintText: LocalizationKeys.name,
-                      labelText: LocalizationKeys.name,
+                      hintText: LocalizationKeys.name.localized(),
+                      labelText: LocalizationKeys.name.localized(),
                       keyboardType: TextInputType.name,
                       textInputAction: TextInputAction.next,
                       validator: UsernameValidator.validateUsername,
@@ -99,12 +98,12 @@ class _RegisterPageState extends State<RegisterPage> {
                           );
                         }
                       },
-                      child: Text(LocalizationKeys.register),
+                      child: Text(LocalizationKeys.register.localized()),
                     ),
                     const SizedBox(height: 24),
                     TextButton(
                       onPressed: () => context.pop(),
-                      child: const Text('Go to Login'),
+                      child: Text(LocalizationKeys.login.localized()),
                     ),
                   ],
                 ),

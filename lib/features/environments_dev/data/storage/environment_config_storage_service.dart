@@ -18,8 +18,7 @@ class EnvironmentConfigStorageService implements EnvironmentConfigService {
   /// Creates a new [ConfigService] instance.
   ///
   /// Requires a [StorageService] to be injected for handling data persistence.
-  EnvironmentConfigStorageService({required StorageService storageService})
-    : _storageService = storageService;
+  EnvironmentConfigStorageService({required this._storageService});
 
   /// Retrieves the currently selected [Environment] from persistent storage.
   ///
@@ -38,7 +37,6 @@ class EnvironmentConfigStorageService implements EnvironmentConfigService {
   /// active environment.
   @override
   APIConfig get currentApiConfig => getConfigForEnvironment(currentEnvironment);
-
 
   /// Retrieves the developer authentication credentials for a given [Environment].
   ///

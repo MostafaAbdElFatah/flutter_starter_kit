@@ -33,11 +33,11 @@ class BaseUrlConfig extends Equatable {
   bool get isDefault => type.isDefault;
 
   /// Creates a copy of this config with optional new values.
-  BaseUrlConfig copyWith({BaseUrlType? type, String? customUrl}) => BaseUrlConfig(
-      type: type ?? this.type,
-      customUrl: customUrl ?? this.customUrl,
-    );
-
+  BaseUrlConfig copyWith({BaseUrlType? type, String? customUrl}) =>
+      BaseUrlConfig(
+        type: type ?? this.type,
+        customUrl: customUrl ?? this.customUrl,
+      );
 
   @override
   List<Object?> get props => [type, customUrl];

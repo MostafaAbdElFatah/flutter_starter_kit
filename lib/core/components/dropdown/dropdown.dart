@@ -42,11 +42,17 @@ class Dropdown<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextFieldProps searchFieldProps = TextFieldProps(
-      style: AppColors.white.medium(fontSize: 14),
+      style: context.bodySmall.copyWith(
+        color: context.colors.textOnMedia,
+        fontWeight: AppFontWeights.medium,
+      ),
       decoration: InputDecoration(
-        hintText: LocalizationKeys.search,
-        labelText: LocalizationKeys.search,
-        hintStyle: AppColors.spunPearl.medium(fontSize: 14),
+        hintText: LocalizationKeys.search.localized(),
+        labelText: LocalizationKeys.search.localized(),
+        hintStyle: context.bodySmall.copyWith(
+          color: context.colors.textSecondary,
+          fontWeight: AppFontWeights.medium,
+        ),
       ),
     );
     return LiquidGlassContainer(
@@ -86,9 +92,7 @@ class Dropdown<T> extends StatelessWidget {
                 constraints: BoxConstraints(),
                 searchFieldProps: searchFieldProps,
                 containerBuilder: (ctx, popupWidget) {
-                  return LiquidGlassContainer(
-                    child: popupWidget,
-                  );
+                  return LiquidGlassContainer(child: popupWidget);
                 },
               )
             : PopupProps.modalBottomSheet(

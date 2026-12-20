@@ -11,8 +11,9 @@ import '../repository/environment_repository.dart';
 /// This class encapsulates the business logic for fetching the configuration
 /// details (like API keys and default URLs) for a given [Environment].
 @lazySingleton
-final class GetEnvironmentConfigUseCase extends UseCase<EnvironmentRepository, APIConfig, EnvironmentConfigGetParams>{
-
+final class GetEnvironmentConfigUseCase
+    extends
+        UseCase<EnvironmentRepository, APIConfig, EnvironmentConfigGetParams> {
   /// Creates an instance of [GetEnvironmentConfigUseCase].
   ///
   /// Requires an [EnvironmentRepository] to be injected.
@@ -22,11 +23,11 @@ final class GetEnvironmentConfigUseCase extends UseCase<EnvironmentRepository, A
   ///
   /// Returns the [AppEnvConfig] for the specified [env].
   @override
-  APIConfig call(EnvironmentConfigGetParams params) => repository.getConfigForEnvironment(params);
+  APIConfig call(EnvironmentConfigGetParams params) =>
+      repository.getConfigForEnvironment(params);
 }
 
-class EnvironmentConfigGetParams extends Equatable{
-
+class EnvironmentConfigGetParams extends Equatable {
   final Environment env;
   const EnvironmentConfigGetParams(this.env);
 

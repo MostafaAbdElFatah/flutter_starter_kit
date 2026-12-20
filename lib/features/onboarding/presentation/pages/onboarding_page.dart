@@ -1,10 +1,11 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_router.dart';
 import '../../../../core/assets/localization_keys.dart';
 import '../cubit/onboarding_cubit.dart';
-
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -52,8 +53,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
         },
         children: [
           _buildPage(
-            title: LocalizationKeys.onboardingTitle1,
-            description: LocalizationKeys.onboardingDesc1,
+            title: LocalizationKeys.onboardingTitle1.localized(),
+            description: LocalizationKeys.onboardingDesc1.localized(),
             color: Colors.blue,
             currentPage: 0,
             totalPages: _totalPages,
@@ -61,8 +62,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
             onSkip: _onSkipPressed,
           ),
           _buildPage(
-            title: LocalizationKeys.onboardingTitle2,
-            description: LocalizationKeys.onboardingDesc2,
+            title: LocalizationKeys.onboardingTitle2.localized(),
+            description: LocalizationKeys.onboardingDesc2.localized(),
             color: Colors.green,
             currentPage: 1,
             totalPages: _totalPages,
@@ -70,8 +71,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
             onSkip: _onSkipPressed,
           ),
           _buildPage(
-            title: LocalizationKeys.onboardingTitle3,
-            description: LocalizationKeys.onboardingDesc3,
+            title: LocalizationKeys.onboardingTitle3.localized(),
+            description: LocalizationKeys.onboardingDesc3.localized(),
             color: Colors.orange,
             currentPage: 2,
             totalPages: _totalPages,
@@ -106,7 +107,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 child: TextButton(
                   onPressed: onSkip,
                   child: Text(
-                    LocalizationKeys.skip, // 'Skip'
+                    LocalizationKeys.skip.localized(),
                     style: const TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ),
@@ -156,7 +157,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           ),
                         ),
                         child: Text(
-                          LocalizationKeys.getStarted,
+                          LocalizationKeys.getStarted.localized(),
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -203,7 +204,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                LocalizationKeys.next, // 'Next'
+                                LocalizationKeys.next.localized(),
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,

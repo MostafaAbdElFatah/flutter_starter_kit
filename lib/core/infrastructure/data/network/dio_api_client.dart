@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../assets/localization_keys.dart';
@@ -6,6 +7,7 @@ import '../../../utils/log.dart';
 import 'api_client.dart';
 import 'api_endpoint.dart';
 import '../errors/failure.dart';
+import 'api_cache_config.dart';
 import 'api_response_parser.dart';
 
 /// A concrete implementation of [ApiService] using the [Dio] package.
@@ -19,8 +21,8 @@ class DioAPIClient implements APIClient {
   /// - Parameter dio: A [Dio] instance for making HTTP requests.
   /// - Parameter connectivity: A [NetworkConnectivity] instance for  network connectivity.
   DioAPIClient(Dio dio, APIResponseParser parser)
-      : _dio = dio,
-        _parser = parser;
+    : _dio = dio,
+      _parser = parser;
 
   /// Sends an HTTP GET request to the given [path].
   ///
@@ -35,17 +37,16 @@ class DioAPIClient implements APIClient {
     Map<String, dynamic>? headers,
     Map<String, dynamic>? queryParameters,
     required APICallback mapper,
-  }) =>
-      request(
-        RequestOptions(
-          path: path,
-          data: data,
-          headers: headers,
-          method: HttpMethod.get.rawValue,
-          queryParameters: queryParameters,
-        ),
-        mapper: mapper,
-      );
+  }) => request(
+    RequestOptions(
+      path: path,
+      data: data,
+      headers: headers,
+      method: HttpMethod.get.rawValue,
+      queryParameters: queryParameters,
+    ),
+    mapper: mapper,
+  );
 
   /// Sends an HTTP POST request to the given [path].
   ///
@@ -60,17 +61,16 @@ class DioAPIClient implements APIClient {
     Map<String, dynamic>? headers,
     Map<String, dynamic>? queryParameters,
     required APICallback mapper,
-  }) =>
-      request(
-        RequestOptions(
-          path: path,
-          data: data,
-          headers: headers,
-          method: HttpMethod.post.rawValue,
-          queryParameters: queryParameters,
-        ),
-        mapper: mapper,
-      );
+  }) => request(
+    RequestOptions(
+      path: path,
+      data: data,
+      headers: headers,
+      method: HttpMethod.post.rawValue,
+      queryParameters: queryParameters,
+    ),
+    mapper: mapper,
+  );
 
   /// Sends an HTTP PUT request to the given [path].
   ///
@@ -85,17 +85,16 @@ class DioAPIClient implements APIClient {
     Map<String, dynamic>? headers,
     Map<String, dynamic>? queryParameters,
     required APICallback mapper,
-  }) =>
-      request(
-        RequestOptions(
-          path: path,
-          data: data,
-          headers: headers,
-          method: HttpMethod.put.rawValue,
-          queryParameters: queryParameters,
-        ),
-        mapper: mapper,
-      );
+  }) => request(
+    RequestOptions(
+      path: path,
+      data: data,
+      headers: headers,
+      method: HttpMethod.put.rawValue,
+      queryParameters: queryParameters,
+    ),
+    mapper: mapper,
+  );
 
   /// Sends an HTTP DELETE request to the given [path].
   ///
@@ -110,17 +109,16 @@ class DioAPIClient implements APIClient {
     Map<String, dynamic>? headers,
     Map<String, dynamic>? queryParameters,
     required APICallback mapper,
-  }) =>
-      request(
-        RequestOptions(
-          path: path,
-          data: data,
-          headers: headers,
-          method: HttpMethod.delete.rawValue,
-          queryParameters: queryParameters,
-        ),
-        mapper: mapper,
-      );
+  }) => request(
+    RequestOptions(
+      path: path,
+      data: data,
+      headers: headers,
+      method: HttpMethod.delete.rawValue,
+      queryParameters: queryParameters,
+    ),
+    mapper: mapper,
+  );
 
   /// Sends an HTTP PATCH request to the given [path].
   ///
@@ -135,17 +133,16 @@ class DioAPIClient implements APIClient {
     Map<String, dynamic>? headers,
     Map<String, dynamic>? queryParameters,
     required APICallback mapper,
-  }) =>
-      request(
-        RequestOptions(
-          path: path,
-          data: data,
-          headers: headers,
-          method: HttpMethod.patch.rawValue,
-          queryParameters: queryParameters,
-        ),
-        mapper: mapper,
-      );
+  }) => request(
+    RequestOptions(
+      path: path,
+      data: data,
+      headers: headers,
+      method: HttpMethod.patch.rawValue,
+      queryParameters: queryParameters,
+    ),
+    mapper: mapper,
+  );
 
   /// Fetches data from a specific [APIEndpoint] and decodes it into [Model].
   ///
@@ -171,6 +168,12 @@ class DioAPIClient implements APIClient {
     queryParameters?.removeWhere((k, v) => v == null);
     final data = isFormData ? FormData.fromMap(body ?? {}) : body;
 
+    // Resolve the cache policy for this endpoint. noCache endpoints (e.g.
+    // payments) always reach the server; every other tier carries its TTL so
+    // CacheTtlInterceptor can stamp it on the response. Mutations are filtered
+    // out by the cache interceptor itself, so the tier only ever applies to GET.
+    final cacheOptions = target.cache.options;
+
     return request(
       RequestOptions(
         data: data,
@@ -178,7 +181,11 @@ class DioAPIClient implements APIClient {
         path: target.path,
         method: target.method.rawValue,
         queryParameters: queryParameters,
-        extra: {"endpoint": target},
+        extra: {
+          "endpoint": target,
+          kCacheTtlExtraKey: target.cache.ttl,
+          ...cacheOptions.toExtra(),
+        },
       ),
       mapper: mapper,
     );
@@ -207,7 +214,7 @@ class DioAPIClient implements APIClient {
         final message = response.statusMessage;
 
         // Use the provided parser function to create the model instance.
-        return _parser.parse<Model>(
+        return await _parser.parse<Model>(
           statusCode: statusCode,
           message: message,
           data: data,

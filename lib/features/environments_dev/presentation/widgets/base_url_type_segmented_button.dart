@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../../../../core/assets/localization_keys.dart';
@@ -20,12 +22,12 @@ class BaseUrlTypeSegmentedButton extends StatelessWidget {
       segments: [
         ButtonSegment<BaseUrlType>(
           value: BaseUrlType.defaultUrl,
-          label: Text(LocalizationKeys.defaultMode),
+          label: Text(LocalizationKeys.defaultMode.localized()),
           icon: Icon(Icons.check_circle_outline),
         ),
         ButtonSegment<BaseUrlType>(
           value: BaseUrlType.custom,
-          label: Text(LocalizationKeys.customMode),
+          label: Text(LocalizationKeys.customMode.localized()),
           icon: Icon(Icons.edit),
         ),
       ],

@@ -1,8 +1,6 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
 
-import '../../constants/app_colors.dart';
-import '../../extensions/text_styles/color_text_style_extensions.dart';
+import '../../core.dart';
 
 class LabelLiquidGlassContainer extends StatelessWidget {
   final String label;
@@ -25,10 +23,12 @@ class LabelLiquidGlassContainer extends StatelessWidget {
       gradient: gradient,
       borderColor: borderColor,
       padding:
-      padding ?? const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding ?? const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: Text(
         label,
-        style: style ?? AppColors.white.regular(fontSize: 12),
+        style:
+            style ??
+            context.caption.copyWith(color: context.colors.textOnMedia),
       ),
     );
   }
@@ -93,7 +93,8 @@ class LiquidGlassContainer extends StatelessWidget {
                 color: borderColor ?? Colors.white.withValues(alpha: 0.3),
                 width: borderWidth,
               ),
-              gradient: gradient ??
+              gradient:
+                  gradient ??
                   LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,

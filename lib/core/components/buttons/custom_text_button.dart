@@ -55,26 +55,27 @@ class CustomTextButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return isLoading
         ? Center(
-            child: CustomLoadingIndicator(
-              colors: [Theme.of(context).primaryColor],
-            ),
+            child: CustomLoadingIndicator(colors: [context.colors.primary]),
           )
         : TextButton(
             onPressed: onPressed,
             style: buttonStyle,
             child: Padding(
-              padding: padding ??
+              padding:
+                  padding ??
                   EdgeInsets.symmetric(vertical: 15.w, horizontal: 5.w),
               child: Text(
                 title,
                 maxLines: maxLines,
                 overflow: TextOverflow.ellipsis,
-                style: textStyle ??
-                    AppColors.white.medium(fontSize: 12).copyWith(
-                          color: titleColor,
-                          decoration: decoration,
-                          decorationColor: titleColor ?? AppColors.white,
-                        ),
+                style:
+                    textStyle ??
+                    context.caption.copyWith(
+                      fontWeight: AppFontWeights.medium,
+                      color: titleColor ?? context.colors.textPrimary,
+                      decoration: decoration,
+                      decorationColor: titleColor ?? context.colors.textPrimary,
+                    ),
               ),
             ),
           );
@@ -141,36 +142,31 @@ class CustomIconTextButton extends StatelessWidget {
     return InkWell(
       onTap: onPressed,
       child: Padding(
-        padding: padding ?? EdgeInsets.symmetric(vertical: 5.w, horizontal: 5.w),
+        padding:
+            padding ?? EdgeInsets.symmetric(vertical: 5.w, horizontal: 5.w),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (svgIcon != null) ...[
-              SvgIcon(
-                size: size ?? 30.w,
-                svgAssetPath: svgIcon!,
-              ),
-              SizedBox(width: 5.h)
+              SvgIcon(size: size ?? 30.w, svgAssetPath: svgIcon!),
+              SizedBox(width: 5.h),
             ],
             if (icon != null) ...[
-              Icon(
-                icon!,
-                color: titleColor,
-                size: size ?? 30.w,
-              ),
-              SizedBox(width: 5.h)
+              Icon(icon!, color: titleColor, size: size ?? 30.w),
+              SizedBox(width: 5.h),
             ],
             Text(
               title,
               maxLines: maxLines,
               overflow: TextOverflow.ellipsis,
-              style: textStyle ??
-                  AppColors.white.medium(fontSize: 14).copyWith(
-                        color: titleColor,
-                        decoration: decoration,
-                        decorationColor:
-                            titleColor ?? Theme.of(context).primaryColor,
-                      ),
+              style:
+                  textStyle ??
+                  context.bodySmall.copyWith(
+                    fontWeight: AppFontWeights.medium,
+                    color: titleColor ?? context.colors.textPrimary,
+                    decoration: decoration,
+                    decorationColor: titleColor ?? context.colors.primary,
+                  ),
             ),
           ],
         ),

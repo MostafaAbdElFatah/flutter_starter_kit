@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart' hide Environment;
+
 import '../../../../core/infrastructure/data/storage/storage_service.dart';
 import '../../domain/entities/api_config.dart';
 import '../../domain/entities/environment.dart';
@@ -7,7 +8,6 @@ import '../models/base_url_config.dart';
 import '../models/env_data.dart';
 
 part 'environment_config_storage_service.dart';
-
 
 /// An abstract class defining the contract for the local data source that manages
 /// environment-specific configurations.
@@ -55,7 +55,7 @@ abstract class EnvironmentConfigService {
   /// - [environment]: The new environment to save.
   /// - [baseUrlConfig]: The new base URL configuration to save.
   Future<void> updateConfiguration(
-      Environment environment, {
-        BaseUrlConfigModel? baseUrlConfig,
-      });
+    Environment environment, {
+    BaseUrlConfigModel? baseUrlConfig,
+  });
 }

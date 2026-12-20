@@ -9,7 +9,8 @@ import '../entities/user.dart';
 /// This use case is responsible for checking if a user session exists and
 /// returning the [User] object if one is found.
 @lazySingleton
-class GetAuthenticatedUserUseCase extends UseCase<AuthRepository, User?, NoParams>{
+class GetAuthenticatedUserUseCase
+    extends UseCase<AuthRepository, User?, NoParams> {
   /// Creates an instance of [GetAuthenticatedUserUseCase].
   ///
   /// Requires an [AuthRepository] to be injected.

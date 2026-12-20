@@ -3,8 +3,8 @@ extension MapX<K, V> on Map<K, V> {
   /// Removes entries with a `null` key or value and returns the same map.
   ///
   /// This mutates the original map in place.
-  Map<K, V> get removeNulls => this
-    ..removeWhere((K key, V value) => key == null || value == null);
+  Map<K, V> get removeNulls =>
+      this..removeWhere((K key, V value) => key == null || value == null);
 
   /// Builds a new map by pairing this map's *values* with [list] items.
   ///

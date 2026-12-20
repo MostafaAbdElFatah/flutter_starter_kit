@@ -1,3 +1,5 @@
+// Third-party packages still target flutter/material.dart types rather than standalone material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 class Popup {
@@ -7,7 +9,7 @@ class Popup {
   Popup._(BuildContext context) : _context = context;
 
   static Popup? of(BuildContext context) {
-    if(_instance != null){
+    if (_instance != null) {
       _instance?.dismissPopup();
       _instance = null;
     }
@@ -52,11 +54,7 @@ class Popup {
             ),
           ),
           // Position the popup at the calculated position.
-          Positioned(
-            left: left,
-            top: top,
-            child: child,
-          ),
+          Positioned(left: left, top: top, child: child),
         ],
       ),
     );

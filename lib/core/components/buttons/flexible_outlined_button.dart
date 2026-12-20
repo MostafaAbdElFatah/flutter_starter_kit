@@ -83,9 +83,10 @@ class FlexibleOutlinedButton extends StatelessWidget {
     // If the button is in a loading state, display a progress spinner.
     if (isLoading) {
       return Center(
-          child: CustomLoadingIndicator(
-            colors: textColor == null ? null : [textColor!],
-          ));
+        child: CustomLoadingIndicator(
+          colors: textColor == null ? null : [textColor!],
+        ),
+      );
     }
 
     // Otherwise, display the outlined button.
@@ -117,15 +118,15 @@ class FlexibleOutlinedButton extends StatelessWidget {
   /// Returns the text style, combining custom and default styles.
   TextStyle _textStyle(BuildContext context) {
     return textStyle ??
-        TextStyle().medium(
-            fontSize: 16, color: textColor ?? Theme.of(context).primaryColor);
+        context.buttonText.copyWith(
+          fontSize: AppFontSizes.lg,
+          fontWeight: AppFontWeights.medium,
+          color: textColor ?? context.colors.primary,
+        );
   }
 
   /// Returns the default padding for the button's content.
   EdgeInsetsGeometry _defaultPadding() {
-    return const EdgeInsets.symmetric(
-      vertical: 15,
-      horizontal: 5,
-    );
+    return const EdgeInsets.symmetric(vertical: 15, horizontal: 5);
   }
 }
